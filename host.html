@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>筹备 Todo &amp; 现场游戏链路总控台 · 六福临门 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f2e7;
+      --bg-card: #fffdf9;
+      --bg-soft: #f2e8d8;
+      --red: #991c18;
+      --red-dark: #6b0f0c;
+      --red-soft: #fbece9;
+      --gold: #c49a55;
+      --gold-dark: #8e6727;
+      --gold-soft: #faf0dc;
+      --ink: #2b1a16;
+      --ink-muted: #6e574e;
+      --border: #e5d5be;
+      --green: #226b44;
+      --green-soft: #e6f4ec;
+      --serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(107, 15, 12, 0.96);
+      color: #f8f2e7;
+      border-bottom: 2px solid var(--gold);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brand-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #ebd29f;
+      color: #ebd29f;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .link-pill {
+      text-decoration: none;
+      color: #ebd29f;
+      border: 1px solid rgba(235, 210, 159, 0.5);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Main Mode Switcher */
+    .mode-bar {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--red);
+      color: #fffaf0;
+      box-shadow: 0 4px 14px rgba(153, 28, 24, 0.25);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(90, 11, 9, 0.04);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+
+    .muted {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Progress Bar */
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .prog-track {
+      height: 9px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    /* Owner Todo Grid */
+    .todo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
+    .owner-box {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffefa;
+    }
+
+    .owner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .owner-name {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+
+    .owner-role {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #eee1cf;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .todo-item:last-child { border-bottom: none; }
+    .todo-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--red);
+      flex-shrink: 0;
+    }
+    .todo-item.done span {
+      text-decoration: line-through;
+      color: #a08e84;
+    }
+
+    /* Hotpot Dishes Grid */
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .dish-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .dish-box label {
+      display: block;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--red); }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .add-row select { width: 140px; }
+    .add-row input { flex: 1; min-width: 180px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 8px;
+      transition: all 0.16s ease;
+    }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-soft { background: var(--red-soft); color: var(--red-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+
+    /* ================= Live Coins Bar ================= */
+    .coins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+    .coin-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+    }
+    .coin-card.leader {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+    .coin-name {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+    .coin-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 2px 0 6px;
+    }
+    .coin-btns {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    /* ================= Pipeline Steps ================= */
+    .step-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .step-nav::-webkit-scrollbar { display: none; }
+
+    .step-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .act-pane { display: none; }
+    .act-pane.active { display: block; }
+
+    /* Deal / Secret Cards */
+    .secret-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px;
+      margin: 12px 0;
+    }
+    .secret-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .secret-card.open {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+    .secret-card .sc-who {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-bottom: 5px;
+    }
+    .secret-card .sc-text {
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Stage Box */
+    .stage-box {
+      background: linear-gradient(180deg, #fffaf2, #f5e8d4);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .stage-big {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin: 6px 0;
+      line-height: 1.45;
+    }
+    .timer-num {
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--red);
+      background: var(--red-soft);
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 8px;
+    }
+
+    /* Quick Award Bar */
+    .award-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      align-items: center;
+    }
+
+    /* Rank List (Blind Box Finale) */
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+    .rank-row.first {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal">控</div>
+        <span>六福临门 · 筹备与现场总控台</span>
+      </div>
+      <div class="top-actions">
+        <a class="link-pill" href="./index.html">← 查看电子请柬</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mode-bar">
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="prep">📋 开始前 · 筹备 Todo</button>
+      <button class="mode-btn" data-mode="live">🎮 开始后 · 游戏链路执行台</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: BEFORE PARTY (PREP TODO) ==================== -->
+    <section id="view-prep" class="view active">
+      <!-- Overall Progress -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">筹备总进度（自动保存在本地）</div>
+            <div class="muted">按 6 位主理人分工勾销，谁负责什么一目了然</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-copy-todo">📋 复制未完成项发群</button>
+        </div>
+        <div class="prog-top">
+          <span>筹备完成度</span>
+          <span id="prep-prog-text">0 / 0 (0%)</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prep-prog-fill"></div></div>
+      </div>
+
+      <!-- 6 Owners Todo -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">六人主理人 Todo 清单</div>
+          <button class="btn btn-soft btn-sm" id="btn-reset-todo">↺ 重置勾选</button>
+        </div>
+        <div class="todo-grid" id="todo-grid"></div>
+
+        <div class="add-row">
+          <select id="add-todo-owner">
+            <option value="all">全员共同</option>
+            <option value="琳琳">琳琳（酒店&amp;氛围零食）</option>
+            <option value="婉婉">婉婉（火锅主理）</option>
+            <option value="伦伦">伦伦（调酒主理）</option>
+            <option value="茜茜">茜茜（拍照主理）</option>
+            <option value="林林">林林（财神财务）</option>
+            <option value="聪聪">聪聪（音响DJ）</option>
+          </select>
+          <input type="text" id="add-todo-text" placeholder="补充新的准备项，例如：多买一包纸巾 / 确认酒店退房时间..." />
+          <button class="btn btn-red" id="btn-add-todo">+ 添加 Todo</button>
+        </div>
+      </div>
+
+      <!-- Hotpot 2 Dishes Tracker -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🍲 火锅接龙板（每人自带 2 个菜，防撞菜）</div>
+            <div class="muted">婉婉统筹：直接填写大家报的菜名，自动保存</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-copy-dishes">复制菜谱发群</button>
+        </div>
+        <div class="dish-grid" id="dish-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DURING PARTY (LIVE PIPELINE) ==================== -->
+    <section id="view-live" class="view">
+      <!-- Live Coins Bank -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🪙 六人福气币实时银行</div>
+            <div class="muted">初始每人 10 币 · 游戏随时加币 · 第六幕按福气币自动排盲盒挑选顺序</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-reset-coins">重置为每人10币</button>
+        </div>
+        <div class="coins-grid" id="coins-grid"></div>
+      </div>
+
+      <!-- Pipeline Step Tabs -->
+      <div class="card">
+        <div class="step-nav" id="step-nav">
+          <button class="step-pill active" data-act="act1">第一幕 · 暗线任务</button>
+          <button class="step-pill" data-act="act2">第二幕 · Yes or No</button>
+          <button class="step-pill" data-act="act3">第三幕 · 火锅调酒</button>
+          <button class="step-pill" data-act="act4">中场 · 刮刮乐</button>
+          <button class="step-pill" data-act="act5">第四幕 · 听歌抢答</button>
+          <button class="step-pill" data-act="act6">第五幕 · 谁是卧底</button>
+          <button class="step-pill" data-act="act7">第六幕 · 盲盒先领</button>
+        </div>
+
+        <!-- ACT 1: Secret Missions -->
+        <div id="pane-act1" class="act-pane active">
+          <div class="card-head">
+            <div>
+              <div class="card-title">第一幕（14:30）· 进门暗线任务发牌器</div>
+              <div class="muted">手机传阅：点击自己名字偷看秘密任务，看完再点一次盖上。晚上完成者 +6 币！</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-red btn-sm" id="btn-deal-missions">🔀 重新发牌</button>
+              <button class="btn btn-outline btn-sm" id="btn-hide-missions">🙈 全部盖上</button>
+            </div>
+          </div>
+          <div class="secret-grid" id="mission-grid"></div>
+        </div>
+
+        <!-- ACT 2: Yes or No Action Challenge -->
+        <div id="pane-act2" class="act-pane">
+          <div class="card-head">
+            <div>
+              <div class="card-title">第二幕（15:30）· Yes or No 极限动作挑战</div>
+              <div class="muted">1 人回避后回来盲做指定动作，其余 5 人只能回答 Yes 或 No，6 人轮流！过关 +4 币。</div>
+            </div>
+            <button class="btn btn-soft btn-sm" id="btn-shuffle-order">🎲 随机排 6 人顺序</button>
+          </div>
+
+          <div style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:10px;">
+            <strong>出场顺序：</strong><span id="live-yesno-order"></span>
+          </div>
+
+          <div class="stage-box">
+            <div class="muted">仅其余 5 人偷看目标动作 · 限时倒计时</div>
+            <div class="stage-big" id="live-action-text">点击下方「抽目标动作」开始</div>
+            <div style="margin:10px 0;"><span class="timer-num" id="yn-timer">02:00</span></div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+              <button class="btn btn-red" id="btn-draw-action">🎲 抽一个目标动作</button>
+              <button class="btn btn-gold" id="btn-yn-timer-toggle">▶ 开始 / 暂停倒计时</button>
+              <button class="btn btn-outline" id="btn-yn-timer-reset">↺ 重置 2 分钟</button>
+            </div>
+          </div>
+
+          <div class="award-bar" id="award-act2"></div>
+        </div>
+
+        <!-- ACT 3: Hotpot & Cocktail -->
+        <div id="pane-act3" class="act-pane">
+          <div class="card-title" style="margin-bottom:6px;">第三幕（17:30）· 围炉火锅 &amp; 伦伦调酒角</div>
+          <p class="muted" style="margin-bottom:12px;">涮 12 道自选火锅菜，每人调一杯 2027 新春特调（支持无酒精版），全员票选「最佳调酒师」奖励 +3 币！</p>
+          <div class="stage-box" style="text-align:left;">
+            <div style="font-weight:700;color:var(--red-dark);margin-bottom:6px;">🍸 2027 特调参考酒单</div>
+            <div style="font-size:13px;line-height:1.8;">
+              1. <strong>红火蔓越莓</strong>：伏特加 + 蔓越莓汁 + 冰球 + 迷迭香<br/>
+              2. <strong>暴富金汤力</strong>：金酒 + 汤力水 + 冻干橙片 + 青柠<br/>
+              3. <strong>好运青梅气泡</strong>：青梅酒（或养乐多无酒精版）+ 气泡水 + 冰块
+            </div>
+          </div>
+          <div class="award-bar" id="award-act3"></div>
+        </div>
+
+        <!-- INTERMISSION: Scratch Cards -->
+        <div id="pane-act4" class="act-pane">
+          <div class="card-title" style="margin-bottom:6px;">中场（19:15）· 财神刮刮乐</div>
+          <p class="muted" style="margin-bottom:10px;">林林派发 10 元面值实体新春刮刮乐，全员同时开刮！中奖金额最高者获封「财神锦鲤」+2 币。</p>
+          <div class="award-bar" id="award-act4"></div>
+        </div>
+
+        <!-- ACT 4: Pop Song Intro Quiz -->
+        <div id="pane-act5" class="act-pane">
+          <div class="card-title" style="margin-bottom:6px;">第四幕（19:45）· 流行金曲前奏抢答（聪聪 DJ）</div>
+          <p class="muted" style="margin-bottom:10px;">音响放 5 秒前奏（周杰伦/陈奕迅/邓紫棋/凤凰传奇/KTV热歌不设限），拿话筒抢答歌名并唱一句副歌，答对立刻点下方加 +2 币！</p>
+          <div class="award-bar" id="award-act5"></div>
+        </div>
+
+        <!-- ACT 5: Undercover -->
+        <div id="pane-act6" class="act-pane">
+          <div class="card-head">
+            <div>
+              <div class="card-title">第五幕（20:30）· 年味谁是卧底发牌器</div>
+              <div class="muted">4 平民 + 1 卧底 + 1 白板，手机传阅点击看词、再点盖牌。胜方每人 +3 币！</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-red btn-sm" id="btn-deal-uc">🃏 新开一局洗牌</button>
+              <button class="btn btn-outline btn-sm" id="btn-hide-uc">🙈 全部盖牌</button>
+            </div>
+          </div>
+          <div class="secret-grid" id="uc-grid"></div>
+          <div class="award-bar" id="award-act6"></div>
+        </div>
+
+        <!-- ACT 6: Finale & Blind Box Order -->
+        <div id="pane-act7" class="act-pane">
+          <div class="card-title" style="margin-bottom:6px;">第六幕（21:30）· 暗线揭晓 &amp; 盲盒先领顺序</div>
+          <p class="muted" style="margin-bottom:10px;">先给完成第一幕隐藏任务的朋友发 +6 币，下方排行榜会实时自动算出「神秘盲盒挑选顺序」！</p>
+          <div class="award-bar" id="award-act7" style="margin-bottom:14px;border-top:none;padding-top:0;"></div>
+          <div id="finale-rank-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MEMBERS = ['茜茜', '琳琳', '林林', '伦伦', '聪聪', '婉婉'];
+
+    const DEFAULT_TODOS = [
+      { id: 't1', owner: '琳琳', role: '酒店 & 氛围零食', text: '预定聚会酒店/房间，确认入住与退房时间', done: false },
+      { id: 't2', owner: '琳琳', role: '酒店 & 氛围零食', text: '买迷你春联、写福字红纸金笔、酒红桌旗与冬青红果', done: false },
+      { id: 't3', owner: '琳琳', role: '酒店 & 氛围零食', text: '买年味零食（沙糖橘、车厘子、开心果、瓜子、电子蜡烛）', done: false },
+      { id: 't4', owner: '婉婉', role: '火锅主理', text: '买鸳鸯火锅底料与秘制蘸料', done: false },
+      { id: 't5', owner: '婉婉', role: '火锅主理', text: '群里接龙统筹每人 2 道火锅菜不撞菜', done: false },
+      { id: 't6', owner: '婉婉', role: '火锅主理', text: '准备一次性桌布、纸杯、餐具、湿巾与垃圾袋', done: false },
+      { id: 't7', owner: '伦伦', role: '调酒主理', text: '准备基酒（金酒 / 伏特加 / 青梅酒）', done: false },
+      { id: 't8', owner: '伦伦', role: '调酒主理', text: '准备软饮（汤力水 / 蔓越莓汁 / 橙汁 / 气泡水 / 养乐多）', done: false },
+      { id: 't9', owner: '伦伦', role: '调酒主理', text: '准备冰块 / 冰球、迷迭香、冻干橙片与青柠', done: false },
+      { id: 't10', owner: '茜茜', role: '拍照主理', text: '准备 1.5×2m 大红丝绒布 + 无痕胶 + 迷你灯笼', done: false },
+      { id: 't11', owner: '茜茜', role: '拍照主理', text: '准备复古墨镜、财神帽、折扇与手举牌道具', done: false },
+      { id: 't12', owner: '茜茜', role: '拍照主理', text: '带手机三脚架（带蓝牙遥控器）', done: false },
+      { id: 't13', owner: '林林', role: '财神财务', text: '去彩票店买 6—10 张 10 元实体新春刮刮乐', done: false },
+      { id: 't14', owner: '林林', role: '财神财务', text: '准备福气币筹码与盲盒悬念编号贴，建 AA 记账表', done: false },
+      { id: 't15', owner: '聪聪', role: '音响 DJ', text: '蓝牙音箱与话筒充满电并提前测试连接', done: false },
+      { id: 't16', owner: '聪聪', role: '音响 DJ', text: '准备好「流行金曲前奏抢答」歌单与全天分段 BGM', done: false },
+      { id: 't17', owner: 'all', role: '全员共同', text: '每人带 1 份 30—50 元不署名神秘盲盒（贴悬念标签）', done: false },
+      { id: 't18', owner: 'all', role: '全员共同', text: '每人带 2 道火锅菜 + 身上带一点红 / 金元素穿搭', done: false }
+    ];
+
+    const OWNER_ORDER = [
+      { key: '琳琳', role: '酒店预定 & 氛围零食' },
+      { key: '婉婉', role: '火锅主理' },
+      { key: '伦伦', role: '调酒主理' },
+      { key: '茜茜', role: '拍照主理' },
+      { key: '林林', role: '财神财务' },
+      { key: '聪聪', role: '音响 DJ' },
+      { key: 'all', role: '全员共同' }
+    ];
+
+    const SECRET_MISSIONS = [
+      '在聚会结束前，让任意一位朋友自然说出“发财”或“暴富”两个字（不能直接提示）。',
+      '偷偷给左手边的朋友夹 3 次火锅菜或倒 2 次水，且不被当场质问“你是不是有任务”。',
+      '在任意环节间隙，自然地带头发起一次全员碰杯并喊一句四字吉祥话。',
+      '让任意一位朋友主动夸你一句（穿搭、颜值、调酒、唱歌厉害都算）。',
+      '找机会和在座至少 3 位朋友分别单独拍一张搞怪自拍或合影。',
+      '在吃火锅时，把话题带到“小时候过年最难忘的事”并让至少 2 人分享。',
+      '让右手边的朋友帮你递东西（纸巾、饮料、筷子等）累计 2 次。',
+      '在不引起怀疑的情况下，对某位朋友连续说出 3 个真心实意的彩虹屁。',
+      '在拆盲盒前，成功打听出至少 2 个人带来的盲盒“大概是什么类型”。',
+      '在整场聚会中，成功让全员一起大笑超过 5 秒。',
+      '偷偷在红布前给另外两位朋友抓拍一张最自然的笑脸照。',
+      '在流行金曲环节，成功让至少 2 个人跟着你一起哼唱同一句歌词。'
+    ];
+
+    const ACTION_CARDS = [
+      '把桌上的橘子顶在头顶转一圈，再向左边的人抱拳说“新年发财”',
+      '单脚金鸡独立 3 秒，同时双手比心对着门外喊一声“恭喜发财”',
+      '戴上墨镜走到红布前摆一个最浮夸的财神拜年 Pose',
+      '给对面的人倒一杯饮料，并用双手毕恭毕敬递给他',
+      '用脚尖轻轻碰一下沙发，再双手合十闭眼许愿 3 秒',
+      '拿起折扇或纸巾给自己扇风，同时深情看右边的人 2 秒',
+      '用双手比一个大爱心举过头顶，然后原地转半圈坐回座位',
+      '拿起话筒（不开麦也行）深情朗诵一句“祝大家暴富”',
+      '和离你最远的那位朋友击掌两次，再互相鞠躬',
+      '摸一下自己的耳朵，再指着桌子上的火锅大喊一声“真香”',
+      '学招财猫单手招手 5 下，同时歪头微笑看向拍照主理茜茜',
+      '把一个杯子举到额头高度敬酒，然后轻轻放回原位'
+    ];
+
+    const UNDERCOVER_PAIRS = [
+      ['饺子', '馄饨'], ['红包', '彩票'], ['春联', '横幅'], ['火锅', '麻辣烫'],
+      ['车厘子', '草莓'], ['拜年', '讨债'], ['压岁钱', '年终奖'], ['烟花', '鞭炮'],
+      ['春晚', '演唱会'], ['热红酒', '热奶茶'], ['拍立得', '单反相机'], ['金酒', '伏特加']
+    ];
+
+    // ===================== State =====================
+    const STORE_KEY = 'cny_2027_host_console_v1';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.todos) && p.coins) return p;
+        }
+      } catch (e) {}
+      const coins = {};
+      const dishes = {};
+      MEMBERS.forEach(m => { coins[m] = 10; dishes[m] = ''; });
+      return {
+        todos: JSON.parse(JSON.stringify(DEFAULT_TODOS)),
+        dishes,
+        coins,
+        yesNoOrder: [...MEMBERS].sort(() => Math.random() - 0.5)
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ===================== Top Mode Switcher =====================
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        document.getElementById('view-prep').classList.toggle('active', mode === 'prep');
+        document.getElementById('view-live').classList.toggle('active', mode === 'live');
+      });
+    });
+
+    // ===================== Prep View: Todos & Dishes =====================
+    function renderTodos() {
+      const total = state.todos.length;
+      const done = state.todos.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('prep-prog-text').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('prep-prog-fill').style.width = pct + '%';
+
+      const grid = document.getElementById('todo-grid');
+      grid.innerHTML = '';
+      OWNER_ORDER.forEach(o => {
+        const list = state.todos.filter(t => t.owner === o.key);
+        const box = document.createElement('div');
+        box.className = 'owner-box';
+        const doneCount = list.filter(i => i.done).length;
+        box.innerHTML = `
+          <div class="owner-head">
+            <span class="owner-name">${o.key === 'all' ? '全员共同' : o.key}</span>
+            <span class="owner-role">${o.role} (${doneCount}/${list.length})</span>
+          </div>
+        `;
+        list.forEach(item => {
+          const label = document.createElement('label');
+          label.className = 'todo-item' + (item.done ? ' done' : '');
+          label.innerHTML = `<input type="checkbox" ${item.done ? 'checked' : ''} /><span>${escapeHtml(item.text)}</span>`;
+          label.querySelector('input').addEventListener('change', e => {
+            item.done = e.target.checked;
+            saveState();
+            renderTodos();
+          });
+          box.appendChild(label);
+        });
+        grid.appendChild(box);
+      });
+    }
+
+    document.getElementById('btn-add-todo').addEventListener('click', () => {
+      const owner = document.getElementById('add-todo-owner').value;
+      const input = document.getElementById('add-todo-text');
+      const text = input.value.trim();
+      if (!text) return;
+      state.todos.push({ id: 'c_' + Date.now(), owner, text, done: false });
+      input.value = '';
+      saveState();
+      renderTodos();
+    });
+
+    document.getElementById('btn-reset-todo').addEventListener('click', () => {
+      state.todos.forEach(t => (t.done = false));
+      saveState();
+      renderTodos();
+    });
+
+    document.getElementById('btn-copy-todo').addEventListener('click', async () => {
+      const pending = state.todos.filter(t => !t.done);
+      const lines = ['📋 2027 新春六人局 · 待完成筹备 Todo：'];
+      OWNER_ORDER.forEach(o => {
+        const items = pending.filter(t => t.owner === o.key);
+        if (items.length) {
+          lines.push(`【${o.key === 'all' ? '全员' : o.key} - ${o.role}】`);
+          items.forEach(i => lines.push(`  ☐ ${i.text}`));
+        }
+      });
+      const btn = document.getElementById('btn-copy-todo');
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        btn.textContent = '✅ 已复制待办！';
+      } catch (e) { btn.textContent = '请手动截屏'; }
+      setTimeout(() => { btn.textContent = '📋 复制未完成项发群'; }, 2200);
+    });
+
+    function renderDishes() {
+      const grid = document.getElementById('dish-grid');
+      grid.innerHTML = '';
+      MEMBERS.forEach(m => {
+        const box = document.createElement('div');
+        box.className = 'dish-box';
+        box.innerHTML = `
+          <label>${m}（自带 2 道菜）</label>
+          <input type="text" value="${escapeHtml(state.dishes[m] || '')}" placeholder="如：肥牛卷 + 虾滑" />
+        `;
+        box.querySelector('input').addEventListener('input', e => {
+          state.dishes[m] = e.target.value;
+          saveState();
+        });
+        grid.appendChild(box);
+      });
+    }
+
+    document.getElementById('btn-copy-dishes').addEventListener('click', async () => {
+      const lines = ['🍲 2027 新春火锅菜接龙（每人 2 道）：'];
+      MEMBERS.forEach(m => lines.push(`• ${m}：${state.dishes[m] || '待定'}`));
+      const btn = document.getElementById('btn-copy-dishes');
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        btn.textContent = '✅ 已复制菜谱';
+      } catch (e) {}
+      setTimeout(() => { btn.textContent = '复制菜谱发群'; }, 2000);
+    });
+
+    // ===================== Live View: Coins & Finale Rank =====================
+    function addCoins(name, delta) {
+      state.coins[name] = Math.max(0, (state.coins[name] || 0) + delta);
+      saveState();
+      renderCoins();
+      renderFinaleRank();
+    }
+
+    function renderCoins() {
+      const maxVal = Math.max(...MEMBERS.map(m => state.coins[m] || 0));
+      const grid = document.getElementById('coins-grid');
+      grid.innerHTML = '';
+      MEMBERS.forEach(m => {
+        const val = state.coins[m] || 0;
+        const card = document.createElement('div');
+        card.className = 'coin-card' + (val === maxVal && maxVal > 0 ? ' leader' : '');
+        card.innerHTML = `
+          <div class="coin-name">${val === maxVal && maxVal > 0 ? '👑 ' : ''}${m}</div>
+          <div class="coin-val">${val} 🪙</div>
+          <div class="coin-btns">
+            <button class="btn btn-outline btn-sm" data-d="-1">-1</button>
+            <button class="btn btn-red btn-sm" data-d="1">+1</button>
+            <button class="btn btn-gold btn-sm" data-d="3">+3</button>
+          </div>
+        `;
+        card.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => addCoins(m, parseInt(b.dataset.d, 10)));
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('btn-reset-coins').addEventListener('click', () => {
+      MEMBERS.forEach(m => (state.coins[m] = 10));
+      saveState();
+      renderCoins();
+      renderFinaleRank();
+    });
+
+    function buildAwardBar(elId, label, delta) {
+      const el = document.getElementById(elId);
+      el.innerHTML = `<span class="muted" style="font-weight:700;">${label}：</span>`;
+      MEMBERS.forEach(m => {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-soft btn-sm';
+        btn.textContent = `${m} +${delta}🪙`;
+        btn.addEventListener('click', () => {
+          addCoins(m, delta);
+          btn.textContent = `${m} 已+${delta}✓`;
+          setTimeout(() => { btn.textContent = `${m} +${delta}🪙`; }, 1200);
+        });
+        el.appendChild(btn);
+      });
+    }
+
+    function renderFinaleRank() {
+      const sorted = [...MEMBERS].sort((a, b) => (state.coins[b] || 0) - (state.coins[a] || 0));
+      const wrap = document.getElementById('finale-rank-list');
+      wrap.innerHTML = sorted.map((m, idx) => `
+        <div class="rank-row ${idx === 0 ? 'first' : ''}">
+          <span><strong>第 ${idx + 1} 顺位挑盲盒</strong> · ${m}</span>
+          <span style="color:var(--red-dark);font-weight:800;">${state.coins[m] || 0} 🪙</span>
+        </div>
+      `).join('');
+    }
+
+    // ===================== Pipeline Tabs =====================
+    document.querySelectorAll('.step-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.step-pill').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.act-pane').forEach(pane => pane.classList.remove('active'));
+        pill.classList.add('active');
+        document.getElementById('pane-' + pill.dataset.act).classList.add('active');
+      });
+    });
+
+    // ===================== Act 1: Secret Missions =====================
+    let missionDeck = [];
+    function dealMissions() {
+      const pool = [...SECRET_MISSIONS].sort(() => Math.random() - 0.5).slice(0, 6);
+      missionDeck = MEMBERS.map((m, i) => ({ name: m, text: pool[i], open: false }));
+      renderMissions();
+    }
+    function renderMissions() {
+      const grid = document.getElementById('mission-grid');
+      grid.innerHTML = '';
+      missionDeck.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'secret-card' + (c.open ? ' open' : '');
+        div.innerHTML = `<div class="sc-who">${c.name}</div><div class="sc-text">${c.open ? escapeHtml(c.text) : '🔒 点击偷看秘密任务'}</div>`;
+        div.addEventListener('click', () => { c.open = !c.open; renderMissions(); });
+        grid.appendChild(div);
+      });
+    }
+    document.getElementById('btn-deal-missions').addEventListener('click', dealMissions);
+    document.getElementById('btn-hide-missions').addEventListener('click', () => {
+      missionDeck.forEach(c => (c.open = false));
+      renderMissions();
+    });
+
+    // ===================== Act 2: Yes or No Action Challenge =====================
+    let ynSec = 120, ynTimer = null, lastActionIdx = -1;
+    function renderYnOrder() {
+      document.getElementById('live-yesno-order').textContent = state.yesNoOrder.join('  →  ');
+    }
+    document.getElementById('btn-shuffle-order').addEventListener('click', () => {
+      state.yesNoOrder = [...MEMBERS].sort(() => Math.random() - 0.5);
+      saveState();
+      renderYnOrder();
+    });
+    document.getElementById('btn-draw-action').addEventListener('click', () => {
+      let next;
+      do { next = Math.floor(Math.random() * ACTION_CARDS.length); } while (next === lastActionIdx);
+      lastActionIdx = next;
+      document.getElementById('live-action-text').textContent = `「${ACTION_CARDS[next]}」`;
+    });
+    function fmtTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+    document.getElementById('btn-yn-timer-toggle').addEventListener('click', () => {
+      if (ynTimer) {
+        clearInterval(ynTimer);
+        ynTimer = null;
+      } else {
+        ynTimer = setInterval(() => {
+          if (ynSec > 0) {
+            ynSec--;
+            document.getElementById('yn-timer').textContent = fmtTime(ynSec);
+          } else {
+            clearInterval(ynTimer);
+            ynTimer = null;
+          }
+        }, 1000);
+      }
+    });
+    document.getElementById('btn-yn-timer-reset').addEventListener('click', () => {
+      clearInterval(ynTimer);
+      ynTimer = null;
+      ynSec = 120;
+      document.getElementById('yn-timer').textContent = fmtTime(ynSec);
+    });
+
+    // ===================== Act 5: Undercover =====================
+    let ucDeck = [];
+    function dealUndercover() {
+      const pair = UNDERCOVER_PAIRS[Math.floor(Math.random() * UNDERCOVER_PAIRS.length)];
+      const swap = Math.random() > 0.5;
+      const civil = swap ? pair[0] : pair[1];
+      const spy = swap ? pair[1] : pair[0];
+      const roles = [civil, civil, civil, civil, spy, '【白板】无词'].sort(() => Math.random() - 0.5);
+      ucDeck = MEMBERS.map((m, i) => ({ name: m, word: roles[i], open: false }));
+      renderUc();
+    }
+    function renderUc() {
+      const grid = document.getElementById('uc-grid');
+      grid.innerHTML = '';
+      ucDeck.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'secret-card' + (c.open ? ' open' : '');
+        div.innerHTML = `<div class="sc-who">${c.name}</div><div class="sc-text" style="font-weight:700;">${c.open ? escapeHtml(c.word) : '🃏 点击看词'}</div>`;
+        div.addEventListener('click', () => { c.open = !c.open; renderUc(); });
+        grid.appendChild(div);
+      });
+    }
+    document.getElementById('btn-deal-uc').addEventListener('click', dealUndercover);
+    document.getElementById('btn-hide-uc').addEventListener('click', () => {
+      ucDeck.forEach(c => (c.open = false));
+      renderUc();
+    });
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ===================== Init =====================
+    renderTodos();
+    renderDishes();
+    renderCoins();
+    renderFinaleRank();
+    renderYnOrder();
+    dealMissions();
+    dealUndercover();
+    buildAwardBar('award-act2', '过关快捷加币', 4);
+    buildAwardBar('award-act3', '最佳调酒师加币', 3);
+    buildAwardBar('award-act4', '财神锦鲤加币', 2);
+    buildAwardBar('award-act5', '听歌答对加币', 2);
+    buildAwardBar('award-act6', '卧底局胜方加币', 3);
+    buildAwardBar('award-act7', '完成隐藏任务加币', 6);
+  </script>
+</body>
+</html>
