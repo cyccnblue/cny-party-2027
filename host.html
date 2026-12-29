@@ -532,7 +532,7 @@
             <option value="伦伦">伦伦（调酒主理）</option>
             <option value="茜茜">茜茜（拍照主理）</option>
             <option value="林林">林林（财神财务）</option>
-            <option value="聪聪">聪聪（音响DJ）</option>
+            <option value="聪聪">聪聪（游戏设计&amp;音响DJ）</option>
           </select>
           <input type="text" id="add-todo-text" placeholder="补充新的准备项，例如：多买一包纸巾 / 确认酒店退房时间..." />
           <button class="btn btn-red" id="btn-add-todo">+ 添加 Todo</button>
@@ -695,8 +695,9 @@
       { id: 't12', owner: '茜茜', role: '拍照主理', text: '带手机三脚架（带蓝牙遥控器）', done: false },
       { id: 't13', owner: '林林', role: '财神财务', text: '去彩票店买 6—10 张 10 元实体新春刮刮乐', done: false },
       { id: 't14', owner: '林林', role: '财神财务', text: '准备福气币筹码与盲盒悬念编号贴，建 AA 记账表', done: false },
-      { id: 't15', owner: '聪聪', role: '音响 DJ', text: '蓝牙音箱与话筒充满电并提前测试连接', done: false },
-      { id: 't16', owner: '聪聪', role: '音响 DJ', text: '准备好「流行金曲前奏抢答」歌单与全天分段 BGM', done: false },
+      { id: 't15', owner: '聪聪', role: '游戏设计 & 音响DJ', text: '设计并核对全场游戏规则、电子抽签与网页总控台流程', done: false },
+      { id: 't16', owner: '聪聪', role: '游戏设计 & 音响DJ', text: '蓝牙音箱与话筒充满电并提前测试连接', done: false },
+      { id: 't16b', owner: '聪聪', role: '游戏设计 & 音响DJ', text: '准备好「流行金曲前奏抢答」歌单与全天分段 BGM', done: false },
       { id: 't17', owner: 'all', role: '全员共同', text: '每人带 1 份 30—50 元不署名神秘盲盒（贴悬念标签）', done: false },
       { id: 't18', owner: 'all', role: '全员共同', text: '每人带 2 道火锅菜 + 身上带一点红 / 金元素穿搭', done: false }
     ];
@@ -707,7 +708,7 @@
       { key: '伦伦', role: '调酒主理' },
       { key: '茜茜', role: '拍照主理' },
       { key: '林林', role: '财神财务' },
-      { key: '聪聪', role: '音响 DJ' },
+      { key: '聪聪', role: '游戏设计 & 音响DJ' },
       { key: 'all', role: '全员共同' }
     ];
 
@@ -748,7 +749,7 @@
     ];
 
     // ===================== State =====================
-    const STORE_KEY = 'cny_2027_host_console_v1';
+    const STORE_KEY = 'cny_2027_host_console_v2';
     let state = loadState();
 
     function loadState() {
