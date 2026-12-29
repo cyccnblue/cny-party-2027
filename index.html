@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六福临门 · 2027 新春六人局预告 & 节目单</title>
+  <meta name="description" content="2027 新春 6 人好友聚会预告请柬、节目单、过年环境布置与赴约指南" />
+  <style>
+    :root {
+      --bg: #fbf3e7;
+      --bg-card: #fffdf9;
+      --bg-soft: #f4e6d3;
+      --red: #be2620;
+      --red-dark: #87120e;
+      --red-deep: #5e0b08;
+      --red-soft: #fceae7;
+      --gold: #c99235;
+      --gold-light: #f4d99e;
+      --gold-soft: #fbf0da;
+      --ink: #2b1d19;
+      --ink-muted: #6d5850;
+      --border: #e8d5c0;
+      --shadow: 0 12px 34px rgba(94, 11, 8, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Songti SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(190, 38, 32, 0.08) 0, transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(201, 146, 53, 0.12) 0, transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(190, 38, 32, 0.05) 0, transparent 42%);
+    }
+
+    /* ================= Opening Envelope Cover ================= */
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at 50% 35%, #b5201a 0%, #7d100c 62%, #4e0806 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      color: #fff6e6;
+      border: 1.5px solid rgba(244, 217, 158, 0.52);
+      border-radius: 26px;
+      padding: 40px 28px 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.14));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "福";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 240px;
+      font-weight: 900;
+      color: rgba(244, 217, 158, 0.06);
+      pointer-events: none;
+    }
+
+    .cover-kicker {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      border: 1px solid rgba(244, 217, 158, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .cover h1 {
+      font-size: 32px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .cover p {
+      font-size: 14.5px;
+      color: rgba(255, 240, 218, 0.86);
+      margin-bottom: 28px;
+    }
+
+    .seal-btn {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2.5px solid #fce4ae;
+      background: radial-gradient(circle at 35% 30%, #f0c264, #c68621 70%, #995f0d);
+      color: #5d0b08;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(244, 217, 158, 0.16);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), 0 0 0 10px rgba(244, 217, 158, 0.22);
+    }
+
+    .cover-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(244, 217, 158, 0.75);
+    }
+
+    /* ================= Floating BGM Control ================= */
+    .bgm-float {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(135, 18, 14, 0.92);
+      color: #ffeec9;
+      border: 1.5px solid rgba(244, 217, 158, 0.55);
+      border-radius: 999px;
+      padding: 7px 12px;
+      box-shadow: 0 10px 26px rgba(94, 11, 8, 0.32);
+      backdrop-filter: blur(10px);
+    }
+
+    .bgm-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 4px;
+    }
+
+    .bgm-disc {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(244, 217, 158, 0.22);
+      font-size: 13px;
+    }
+
+    .bgm-disc.spinning {
+      animation: spin 4.5s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .bgm-switch {
+      border-left: 1px solid rgba(244, 217, 158, 0.3);
+      padding-left: 8px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* ================= Top Ribbon & Nav ================= */
+    .ribbon {
+      height: 5px;
+      background: repeating-linear-gradient(90deg, var(--red) 0 42px, var(--gold) 42px 66px);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(251, 243, 231, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--red-dark);
+    }
+
+    .brand-seal {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, var(--red), var(--red-dark));
+      border: 1.5px solid var(--gold-light);
+      color: #ffeec7;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 20px 96px;
+    }
+
+    /* ================= Hero Banner ================= */
+    .hero {
+      background: linear-gradient(135deg, #b8221b 0%, #86120e 58%, #600b08 100%);
+      color: #fff8ee;
+      border-radius: 26px;
+      padding: 38px 30px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(244, 217, 158, 0.48);
+      box-shadow: 0 20px 48px rgba(94, 11, 8, 0.24);
+      margin-bottom: 34px;
+    }
+
+    .hero::before {
+      content: "春";
+      position: absolute;
+      right: 14px;
+      top: -34px;
+      font-size: 220px;
+      font-weight: 900;
+      color: rgba(244, 217, 158, 0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(244, 217, 158, 0.16);
+      border: 1px solid rgba(244, 217, 158, 0.42);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 42px);
+      line-height: 1.24;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: rgba(255, 245, 232, 0.9);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 217, 158, 0.24);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .stat-label { font-size: 12px; color: rgba(255, 236, 206, 0.8); margin-bottom: 3px; }
+    .stat-value { font-size: 19px; font-weight: 800; color: #fff; }
+    .stat-sub { font-size: 12px; color: var(--gold-light); margin-top: 2px; }
+
+    /* ================= Sections ================= */
+    .section { margin-top: 46px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 23px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title .stamp {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--red);
+      color: #ffeec7;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .section-desc { color: var(--ink-muted); font-size: 14px; margin-top: 2px; }
+
+    /* ================= Program List (节目单) ================= */
+    .program-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .program-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .program-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .program-time {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #87550a;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .program-act {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .program-act { text-align: left; }
+    }
+
+    .program-body h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--red-dark);
+      margin-bottom: 6px;
+    }
+
+    .program-body p {
+      font-size: 14.2px;
+      color: #463731;
+      margin-bottom: 10px;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-tag {
+      font-size: 12px;
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .mini-tag.gold { background: var(--gold-soft); color: #87550a; }
+    .mini-tag.red { background: var(--red-soft); color: var(--red-dark); }
+
+    /* ================= Interactive Teaser ================= */
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-box {
+      background: linear-gradient(180deg, #fffaf2 0%, #f8ead6 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .stage-kicker { font-size: 12.5px; color: var(--gold); font-weight: 800; letter-spacing: 1px; margin-bottom: 6px; }
+    .stage-main { font-size: 22px; font-weight: 900; color: var(--red-dark); margin-bottom: 8px; }
+    .stage-sub { font-size: 13.5px; color: var(--ink-muted); }
+
+    .answer-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed #dfbe87;
+      text-align: left;
+      font-size: 13.5px;
+      display: none;
+    }
+    .answer-box.show { display: block; }
+
+    /* ================= Environment Design ================= */
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+    }
+
+    .env-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .env-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
+
+    .env-card h3 { font-size: 16.5px; color: var(--red-dark); font-weight: 800; }
+    .env-card p { font-size: 13.8px; color: #4a3a34; }
+    .env-tip {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: #87550a;
+      font-weight: 600;
+    }
+
+    .senses-bar {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .sense-item {
+      background: linear-gradient(135deg, #fff9ef, #f8e9d2);
+      border: 1px solid #e6c997;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .sense-item strong {
+      display: block;
+      font-size: 14px;
+      color: #7d4e08;
+      margin-bottom: 4px;
+    }
+
+    .sense-item span {
+      font-size: 13px;
+      color: #5b431f;
+    }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      transition: all 0.18s ease;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #ab7822; }
+    .btn-soft { background: var(--red-soft); color: var(--red-dark); }
+    .btn-soft:hover { background: #f8d4d1; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--red); color: var(--red-dark); }
+
+    /* ================= Guest Notice & Checklist ================= */
+    .notice-box {
+      background: linear-gradient(135deg, #9d1914, #740f0b);
+      color: #fff6e8;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      border: 1.5px solid rgba(244, 217, 158, 0.45);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .notice-col h3 {
+      font-size: 16px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .notice-col p {
+      font-size: 14px;
+      color: rgba(255, 245, 230, 0.92);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .check-group {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fffdf9;
+    }
+
+    .check-group h4 {
+      font-size: 15px;
+      color: var(--red-dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #efe2d3;
+      font-size: 13.8px;
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { margin-top: 4px; width: 15px; height: 15px; accent-color: var(--red); flex-shrink: 0; }
+    .check-item.done .check-text { text-decoration: line-through; color: #9c8c84; }
+    .check-note { display: block; font-size: 12px; color: var(--ink-muted); }
+
+    .footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Opening Cover (Click to Enter & Start BGM) -->
+  <div class="cover" id="cover">
+    <div class="envelope-card">
+      <div class="cover-kicker">2027 新春六人好友局</div>
+      <h1>六福临门<br/>新春聚会请柬</h1>
+      <p>一份写给 6 位老友的过年预告、节目单与氛围指南<br/>点击下方金印拆封，伴着新春 BGM 开启年味</p>
+      <button class="seal-btn" id="btn-open-invite">拆封</button>
+      <div class="cover-note">🏮 建议开启手机/电脑声音，自带喜庆五声新春配乐</div>
+    </div>
+  </div>
+
+  <!-- Floating BGM Controller -->
+  <div class="bgm-float" id="bgm-widget">
+    <button class="bgm-btn" id="btn-bgm-toggle" title="播放/暂停新春 BGM">
+      <span class="bgm-disc" id="bgm-disc">🎵</span>
+      <span id="bgm-label">播放 BGM</span>
+    </button>
+    <button class="bgm-btn bgm-switch" id="btn-bgm-track" title="切换配乐风格">
+      <span id="bgm-track-name">迎春喜乐</span>
+    </button>
+  </div>
+
+  <div class="ribbon"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal">福</div>
+        <span>六福临门 · 2027 新春预告</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#program">节目单</a>
+        <a href="#teaser">提前摇签</a>
+        <a href="#environment">环境布置</a>
+        <a href="#prepare">赴约须知</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">🏮 活动预告 & 官方节目单 · 6人限定</div>
+      <h1>过年见一面：围炉、游戏、拍大片，带走一份新年盲盒</h1>
+      <p>
+        不用赶场、不搞复杂套路，6 个好朋友聚在一起，把暖黄小串灯点亮、热红酒煮香、红布照相馆搭起来。
+        整场聚会用<strong>「🪙 福气币」</strong>串起所有游戏——玩得越嗨福气币越多，晚上按福气币排名<strong>优先挑选神秘盲盒</strong>！
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-label">聚会阵容</div>
+          <div class="stat-value">6 人老友局</div>
+          <div class="stat-sub">刚刚好的热闹与松弛</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">核心机制</div>
+          <div class="stat-value">🪙 攒福气币</div>
+          <div class="stat-sub">初始10币 · 币多先挑盲盒</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">穿搭主题</div>
+          <div class="stat-value">红 / 金元素</div>
+          <div class="stat-sub">围巾、发卡、红袜子都算</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">赴约必备</div>
+          <div class="stat-value">1 份神秘盲盒</div>
+          <div class="stat-sub">30-50元 · 包好不署名</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Official Program (节目单) -->
+    <section id="program" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="stamp">单</span>新春聚会官方节目单</h2>
+          <p class="section-desc">从下午破冰到深夜收尾，节奏张弛有度，吃喝玩拍全安排明白。</p>
+        </div>
+      </div>
+
+      <div class="program-list">
+        <article class="program-item">
+          <div>
+            <div class="program-time">14:30 - 15:30</div>
+            <div class="program-act">第一幕 · 破冰入席</div>
+          </div>
+          <div class="program-body">
+            <h3>🎋 进门摇开运签 · 领秘密隐藏任务 · 手写暴富福</h3>
+            <p>
+              陆续到场先喝一杯热红酒或热茶，每人摇一支 2027 开运上上签，并悄悄领取一条<strong>只有自己知道的“过年隐藏任务”</strong>（整场寻找机会完成、不能被识破）。边吃沙糖橘边写迷你福字，先拍一波元气定妆照！
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag gold">初始每人领 10 🪙</span>
+              <span class="mini-tag red">隐藏任务完成 +6 🪙</span>
+              <span class="mini-tag">茶点与写福字</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="program-item">
+          <div>
+            <div class="program-time">15:30 - 17:15</div>
+            <div class="program-act">第二幕 · 脑洞热身</div>
+          </div>
+          <div class="program-body">
+            <h3>🕵️ Yes or No 极限推理（20问 / 轻海龟汤）</h3>
+            <p>
+              1 人当出题人（抽一个过年反转故事或神秘人物/物品），其余 5 人轮流提问，出题人<strong>只能回答「Yes」「No」或「无关」</strong>。20 个问题内猜中谜底即得分！全员参与零门槛，脑洞大开停不下来。
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag red">必玩核心局</span>
+              <span class="mini-tag gold">猜中谜底 +4 🪙</span>
+              <span class="mini-tag">6人围桌推理</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="program-item">
+          <div>
+            <div class="program-time">17:15 - 19:30</div>
+            <div class="program-act">第三幕 · 围炉干饭</div>
+          </div>
+          <div class="program-body">
+            <h3>🍲 围炉年夜饭 + ⭕ 过年保命 Yes or No 同步拷问</h3>
+            <p>
+              热气腾腾的火锅或硬菜上桌！边吃边玩轻松又走心的<strong>「过年保命 Yes or No」</strong>——念出一道关于过去一年或回家过年的问题，6 人同步比 ⭕ 或 ❌，少数派分享一个真实小故事，全员一致就一起干杯！
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">热气腾腾干饭</span>
+              <span class="mini-tag red">Yes or No 佐餐版</span>
+              <span class="mini-tag">边吃边聊近况</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="program-item">
+          <div>
+            <div class="program-time">19:30 - 21:15</div>
+            <div class="program-act">第四幕 · 演技与手气</div>
+          </div>
+          <div class="program-body">
+            <h3>🃏 年味谁是卧底 & 📸 红布复古照相馆 & 🧧 财神刮刮乐</h3>
+            <p>
+              吃饱喝足进入高能互动：先打两局 6 人黄金配置<strong>「年味谁是卧底」</strong>（4平民+1卧底+1白板，过年专属词库）；
+              间隙轮流去<strong>红布照相馆</strong>戴墨镜、拿折扇拍一组复古港风新年大片，顺便插播<strong>新春逛三园</strong>赢几张实体刮刮乐彩头！
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag gold">胜方每人 +3 🪙</span>
+              <span class="mini-tag red">红布大片出片</span>
+              <span class="mini-tag">实体刮刮乐助兴</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="program-item">
+          <div>
+            <div class="program-time">21:15 - 22:30</div>
+            <div class="program-act">第五幕 · 压轴兑奖</div>
+          </div>
+          <div class="program-body">
+            <h3>🎁 隐藏任务揭晓 & 神秘盲盒「按福气币先领」</h3>
+            <p>
+              揭晓贯穿全场的 6 条隐藏任务，结算最终福气币排行榜！规则简单直接：<strong>福气币最多的人第 1 个挑选神秘盲盒，依次往后领取</strong>，当场逐一拆箱分享！最后在红布前拍一张 6 人新年大合照，约定明年再聚。
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag gold">福气币排名先挑先得</span>
+              <span class="mini-tag red">每人必有 1 份盲盒</span>
+              <span class="mini-tag">年度大合照</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Teaser -->
+    <section id="teaser" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="stamp">玩</span>行前小彩蛋（发群里提前热身）</h2>
+          <p class="section-desc">点开链接的朋友可以先摇一支新年运势签，或者提前试玩一道 Yes or No 预告题！</p>
+        </div>
+      </div>
+
+      <div class="teaser-grid">
+        <div class="panel">
+          <h3 style="font-size:17px;color:var(--red-dark);">🎋 2027 开运签筒（行前试摇）</h3>
+          <p style="font-size:13px;color:var(--ink-muted);margin-top:4px;">摇完截图发群里，看看谁是今年的天选锦鲤！</p>
+          <div class="stage-box">
+            <div class="stage-kicker" id="fortune-level">2027 丁未新春签筒</div>
+            <div class="stage-main" id="fortune-title">点击下方按钮摇签</div>
+            <div class="stage-sub" id="fortune-desc">测测你 2027 的新年关键词与聚会手气～</div>
+          </div>
+          <div style="text-align:center;">
+            <button class="btn btn-gold" id="btn-draw-fortune">🎲 摇一支开运签</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size:17px;color:var(--red-dark);">🕵️ Yes or No 预告试玩题</h3>
+          <p style="font-size:13px;color:var(--ink-muted);margin-top:4px;">提前感受一下聚会当天的推理氛围，别偷看谜底哦！</p>
+          <div class="stage-box" style="text-align:left;">
+            <div class="stage-kicker" id="yn-type">过年反转推理 · 试玩 1/3</div>
+            <div style="font-size:15.5px;font-weight:700;color:var(--ink);margin:6px 0;" id="yn-prompt">
+              大年三十晚上，小明收到了一笔不小的转账，但他不但没开心，反而立刻把手机调成飞行模式躲进了被窝。为什么？
+            </div>
+            <div class="answer-box" id="yn-ans">
+              <strong style="color:var(--red-dark);">🔐 参考谜底：</strong>
+              <span id="yn-ans-text">老板除夕夜发了个大红包，附言是“辛苦了，线上出 Bug 今晚赶紧修一下”——他决定先装死过完年！</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-soft" id="btn-yn-toggle">👁 查看/隐藏谜底</button>
+            <button class="btn btn-primary" id="btn-yn-next">换一道试玩 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Environment & Atmosphere Design (新增重点) -->
+    <section id="environment" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="stamp">境</span>过年环境与氛围布置方案</h2>
+          <p class="section-desc">百元预算就能把客厅/民宿改造成“新中式暖春小馆”，一进门就年味扑面、随手一拍都是大片。</p>
+        </div>
+      </div>
+
+      <div class="env-grid">
+        <div class="env-card">
+          <div class="env-icon">🚪</div>
+          <h3>1. 入户迎宾角</h3>
+          <p>门上贴一副烫金迷你春联或立体福字，玄关柜摆一盘新鲜金桔+大白兔/利是糖盒，放一张手写小立牌：“六福临门，进门先摇签”。</p>
+          <div class="env-tip">✨ 效果：推开门第一秒就切换进过年模式</div>
+        </div>
+
+        <div class="env-card">
+          <div class="env-icon">🍲</div>
+          <h3>2. 围炉主桌区</h3>
+          <p>餐桌铺一条酒红或格纹桌旗，中间插一束<strong>冬青红果 / 银柳</strong>（配高瘦花瓶超显质感），绕一圈暖黄铜线小串灯；每个座位提前放好姓名签 + 10枚福气币。</p>
+          <div class="env-tip">✨ 效果：高级不土气，围坐吃火锅/玩推理超温馨</div>
+        </div>
+
+        <div class="env-card">
+          <div class="env-icon">📸</div>
+          <h3>3. 红布复古照相角</h3>
+          <p>挑一面空白墙，用无痕胶挂一块 1.5m×2m <strong>大红丝绒布</strong>，顶部挂一串迷你小红灯笼。旁边放一个道具筐：墨镜、财神帽、折扇、“2027暴富”手举牌。</p>
+          <div class="env-tip">✨ 效果：打开闪光灯拍复古港风，全员朋友圈C位</div>
+        </div>
+
+        <div class="env-card">
+          <div class="env-icon">🍷</div>
+          <h3>4. 微醺零食补给角</h3>
+          <p>边柜或小推车专门放吃喝：保温壶装好<strong>肉桂橙子热红酒</strong>和热桂花乌龙，摆上沙糖橘、车厘子、开心果拼盘和纸杯，玩游戏随手拿不占主桌空间。</p>
+          <div class="env-tip">✨ 效果：主桌保持清爽，吃喝玩乐互不打扰</div>
+        </div>
+      </div>
+
+      <div class="senses-bar">
+        <div class="sense-item">
+          <strong>💡 灯光法则（最关键！）</strong>
+          <span>直接关掉惨白的客厅大吸顶灯！只开 2700K-3000K 暖黄落地灯 + 窗边/桌边铜线小串灯 + 几颗电子暖光蜡烛，氛围感立刻翻倍。</span>
+        </div>
+        <div class="sense-item">
+          <strong>🍊 气味营造</strong>
+          <span>开场前半小时煮一锅肉桂+橙片+红酒/苹果汁（热红酒香满屋），或者点一支柑橘/雪松木质调香薰蜡烛，一进门就是温暖的年味。</span>
+        </div>
+        <div class="sense-item">
+          <strong>🎵 听觉分层（BGM）</strong>
+          <span>破冰放轻快国风/港风贺岁歌；玩 Yes or No 推理时调低 30% 当底噪；晚上吃饭微醺切温暖怀旧华语歌单。</span>
+        </div>
+        <div class="sense-item">
+          <strong>🧣 视觉统一（Dress Code）</strong>
+          <span>6 个人提前约好身上带一点红或金元素（红毛衣、红围巾、红袜子、金色耳饰都算），融入红布与暖光，怎么合影都像杂志大片。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Guest Notice & Prep Checklist -->
+    <section id="prepare" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title"><span class="stamp">备</span>赴约须知 & 筹备清单</h2>
+          <p class="section-desc">大家各自要带什么一目了然，筹备清单勾选进度会自动保存在本地。</p>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <div class="notice-col">
+          <h3>🎁 每位朋友只需带 1 份盲盒</h3>
+          <p>预算 <strong>30 - 50 元</strong>（实用好物或可爱有趣皆可，拒绝纯凑数）。提前用包装纸或礼品袋装好、<strong>不写名字</strong>，只贴一张小便利贴写一句悬念提示（如“冬天幸福感+100”）。</p>
+        </div>
+        <div class="notice-col">
+          <h3>🧣 穿搭 & 空腹赴约</h3>
+          <p>身上带一点<strong>红色或金色</strong>小元素即可；提前在群里报备忌口（辣度/香菜/过敏），当天带着好心情和空肚子准时赴约！</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="checklist-grid" id="checklist-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      🧧 2027 丁未新春 · 六福临门好友局预告与节目单 · 祝我们新的一年常聚、常笑、常发财
+    </footer>
+  </main>
+
+  <script>
+    // ===================== Web Audio Festive BGM Engine =====================
+    // Pure Web Audio API Chinese Pentatonic (宫商角徵羽) Festive Synth — Zero external MP3 dependencies!
+    const BGM = (() => {
+      let ctx = null;
+      let timer = null;
+      let isPlaying = false;
+      let trackIdx = 0;
+      let step = 0;
+
+      // Frequencies (Hz) in C Major Pentatonic (C4..C6)
+      const N = {
+        C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.00, A4: 440.00,
+        C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.00, C6: 1046.50,
+        R: 0
+      };
+
+      const tracks = [
+        {
+          name: '迎春喜乐',
+          tempoMs: 265,
+          melody: [
+            N.G5, N.E5, N.G5, N.A5, N.G5, N.E5, N.D5, N.R,
+            N.E5, N.G5, N.A5, N.C6, N.A5, N.G5, N.E5, N.R,
+            N.D5, N.E5, N.G5, N.E5, N.D5, N.C5, N.D5, N.E5,
+            N.G5, N.A5, N.G5, N.E5, N.D5, N.C5, N.C5, N.R
+          ],
+          bass: [
+            N.C4, N.R, N.G4, N.R, N.C4, N.R, N.G4, N.R,
+            N.A4, N.R, N.E4, N.R, N.G4, N.R, N.E4, N.R,
+            N.D4, N.R, N.A4, N.R, N.C4, N.R, N.G4, N.R,
+            N.G4, N.R, N.D4, N.R, N.C4, N.R, N.C4, N.R
+          ]
+        },
+        {
+          name: '围炉夜话',
+          tempoMs: 410,
+          melody: [
+            N.E5, N.G5, N.A5, N.R, N.G5, N.E5, N.D5, N.R,
+            N.C5, N.D5, N.E5, N.G5, N.E5, N.R, N.R, N.R,
+            N.A5, N.G5, N.E5, N.D5, N.C5, N.D5, N.E5, N.R,
+            N.D5, N.E5, N.G5, N.E5, N.D5, N.C5, N.R, N.R
+          ],
+          bass: [
+            N.C4, N.R, N.R, N.R, N.G4, N.R, N.R, N.R,
+            N.A4, N.R, N.R, N.R, N.E4, N.R, N.R, N.R,
+            N.D4, N.R, N.R, N.R, N.C4, N.R, N.R, N.R,
+            N.G4, N.R, N.R, N.R, N.C4, N.R, N.R, N.R
+          ]
+        }
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      // Plucked guzheng-like festive tone
+      function playPluck(freq, duration, volume, type = 'triangle') {
+        if (!freq || !ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2400, now);
+        filter.frequency.exponentialRampToValueAtTime(700, now + duration);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        const overGain = ctx.createGain();
+        overGain.gain.setValueAtTime(0.22, now);
+
+        osc.connect(filter);
+        overtone.connect(overGain);
+        overGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + duration + 0.04);
+        overtone.stop(now + duration + 0.04);
+      }
+
+      function tick() {
+        const t = tracks[trackIdx];
+        const mNote = t.melody[step % t.melody.length];
+        const bNote = t.bass[step % t.bass.length];
+        if (mNote) playPluck(mNote, t.tempoMs / 1000 * 1.9, 0.095, 'triangle');
+        if (bNote) playPluck(bNote, t.tempoMs / 1000 * 2.8, 0.048, 'sine');
+        step++;
+      }
+
+      function start() {
+        ensureCtx();
+        if (isPlaying) return;
+        isPlaying = true;
+        tick();
+        timer = setInterval(tick, tracks[trackIdx].tempoMs);
+        updateUI();
+      }
+
+      function stop() {
+        isPlaying = false;
+        clearInterval(timer);
+        timer = null;
+        updateUI();
+      }
+
+      function toggle() {
+        if (isPlaying) stop(); else start();
+      }
+
+      function switchTrack() {
+        trackIdx = (trackIdx + 1) % tracks.length;
+        step = 0;
+        if (isPlaying) {
+          clearInterval(timer);
+          tick();
+          timer = setInterval(tick, tracks[trackIdx].tempoMs);
+        }
+        updateUI();
+      }
+
+      function updateUI() {
+        const disc = document.getElementById('bgm-disc');
+        const label = document.getElementById('bgm-label');
+        const trackName = document.getElementById('bgm-track-name');
+        disc.classList.toggle('spinning', isPlaying);
+        label.textContent = isPlaying ? '暂停 BGM' : '播放 BGM';
+        trackName.textContent = tracks[trackIdx].name;
+      }
+
+      return { start, stop, toggle, switchTrack };
+    })();
+
+    // Cover open -> hide cover + start BGM cleanly
+    document.getElementById('btn-open-invite').addEventListener('click', () => {
+      document.getElementById('cover').classList.add('hidden');
+      BGM.start();
+    });
+
+    document.getElementById('btn-bgm-toggle').addEventListener('click', BGM.toggle);
+    document.getElementById('btn-bgm-track').addEventListener('click', BGM.switchTrack);
+
+    // ===================== Teaser: Fortune =====================
+    const FORTUNES = [
+      { level: '🌟 上上签 · 财神偏爱', title: '【偏财暴击 · 躺赢之年】', desc: '2027 你的直觉准到离谱！聚会当天刮刮乐和挑盲盒手气极旺！' },
+      { level: '🔥 上上签 · 贵人相助', title: '【万事顺遂 · 逢考必过】', desc: '新的一年想做的事都会有人推你一把，聚会当天适合当推理 MVP！' },
+      { level: '✨ 上吉签 · 魅力值满格', title: '【人见人爱 · 氛围担当】', desc: '今年社交能量拉满，红布照相馆拍大片你最上镜，记得抢 C 位！' },
+      { level: '💰 上吉签 · 升职加薪', title: '【钱包鼓鼓 · 准点下班】', desc: '工作顺心、远离内耗，钱多事少离家近，今年稳稳收获小确幸！' },
+      { level: '🍊 中吉签 · 松弛满分', title: '【吃好睡好 · 快乐无边】', desc: '焦虑退散！今年主打一个身体倍棒、心情超爽，热红酒先干为敬！' },
+      { level: '💎 上上签 · 心想事成', title: '【Flag 全中 · 好运翻倍】', desc: '去年没实现的愿望，今年翻倍补给你，隐藏任务大概率轻松拿下！' }
+    ];
+
+    document.getElementById('btn-draw-fortune').addEventListener('click', () => {
+      const f = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+      document.getElementById('fortune-level').textContent = f.level;
+      document.getElementById('fortune-title').textContent = f.title;
+      document.getElementById('fortune-desc').textContent = f.desc;
+    });
+
+    // ===================== Teaser: Yes or No Preview =====================
+    const YN_PREVIEWS = [
+      {
+        type: '过年反转推理 · 试玩 1/3',
+        prompt: '大年三十晚上，小明收到了一笔不小的转账，但他不但没开心，反而立刻把手机调成飞行模式躲进了被窝。为什么？',
+        answer: '老板除夕夜发了个大红包，附言是“辛苦了，线上出 Bug 今晚赶紧修一下”——他决定先装死过完年！'
+      },
+      {
+        type: '过年反转推理 · 试玩 2/3',
+        prompt: '过年聚餐时，6 个人吃着同一锅菜，食物完全没毒也没变质，但只有坐在最右边的人突然捂着脸哭着冲进了洗手间。为什么？',
+        answer: '他刚戴完隐形眼镜，吃火锅/蘸料时用手碰了小米辣又揉了眼睛！'
+      },
+      {
+        type: '20问猜物 · 试玩 3/3',
+        prompt: '我心里想着一件现代人聚会离了它就会焦虑、但长辈总嫌我们老离不开它的东西（注意反转陷阱，不是手机！）。',
+        answer: '【充电宝】——没有屏幕、不能打电话，但没电的时候比手机还亲！'
+      }
+    ];
+    let ynIdx = 0;
+    const elYnAns = document.getElementById('yn-ans');
+
+    document.getElementById('btn-yn-toggle').addEventListener('click', () => {
+      elYnAns.classList.toggle('show');
+    });
+
+    document.getElementById('btn-yn-next').addEventListener('click', () => {
+      ynIdx = (ynIdx + 1) % YN_PREVIEWS.length;
+      const item = YN_PREVIEWS[ynIdx];
+      document.getElementById('yn-type').textContent = item.type;
+      document.getElementById('yn-prompt').textContent = item.prompt;
+      document.getElementById('yn-ans-text').textContent = item.answer;
+      elYnAns.classList.remove('show');
+    });
+
+    // ===================== Checklist (Persisted) =====================
+    const STORAGE_KEY = 'cny_2027_teaser_checklist_v1';
+    const DEFAULT_LIST = [
+      { id: 'e1', cat: 'env', text: '大红丝绒布（1.5m×2m）+ 无痕胶 + 迷你小红灯笼串', note: '红布复古照相馆核心物料' },
+      { id: 'e2', cat: 'env', text: '拍照道具（复古墨镜、财神帽、折扇、“暴富”手举牌）', note: '放在照相角道具筐里' },
+      { id: 'e3', cat: 'env', text: '酒红桌旗 + 冬青红果/银柳花束 + 暖黄铜线小串灯', note: '围炉主桌立刻有高级年味' },
+      { id: 'e4', cat: 'env', text: '迷你春联/福字贴 + 小红纸与金墨水笔', note: '入户迎宾 + 下午破冰写福字' },
+      { id: 'f1', cat: 'food', text: '主餐（围炉火锅食材 或 提前订好硬菜）', note: '提前统计忌口与辣度' },
+      { id: 'f2', cat: 'food', text: '微醺饮品（肉桂橙子热红酒材料 / 热茶 / 气泡水）', note: '热红酒还能当室内天然香薰' },
+      { id: 'f3', cat: 'food', text: '年味零食（沙糖橘、车厘子、瓜子、开心果、利是糖）', note: '装盘放微醺零食角' },
+      { id: 'g1', cat: 'game', text: '每人 1 份 30-50 元神秘盲盒（贴悬念标签、不署名）', note: '压轴按福气币排名先挑先领' },
+      { id: 'g2', cat: 'game', text: '6-10 张实体新春刮刮乐（5元/10元面值）', note: '当晚游戏彩头与新年好兆头' },
+      { id: 'g3', cat: 'game', text: '福气币筹码 / 手写座位姓名签 + 便利贴', note: '进门每人领 10 枚初始福气币' },
+      { id: 'v1', cat: 'venue', text: '手机三脚架（带蓝牙遥控）+ 补光灯', note: '6人合影不求人' },
+      { id: 'v2', cat: 'venue', text: '一次性桌布、纸杯、湿巾、大垃圾袋、多口排插', note: '省心收拾与随时充电' }
+    ];
+
+    const CAT_LABELS = {
+      env: '🏮 环境与拍照布置',
+      food: '🍲 围炉美食与微醺',
+      game: '🎁 盲盒与游戏物资',
+      venue: '🔌 设备与杂物'
+    };
+
+    let doneMap = {};
+    try { doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+
+    function renderChecklist() {
+      const grid = document.getElementById('checklist-grid');
+      grid.innerHTML = '';
+      Object.keys(CAT_LABELS).forEach(cat => {
+        const items = DEFAULT_LIST.filter(i => i.cat === cat);
+        const doneCount = items.filter(i => doneMap[i.id]).length;
+        const box = document.createElement('div');
+        box.className = 'check-group';
+        box.innerHTML = `<h4><span>${CAT_LABELS[cat]}</span><span style="font-size:12px;color:var(--ink-muted);">${doneCount}/${items.length}</span></h4>`;
+        items.forEach(item => {
+          const checked = !!doneMap[item.id];
+          const label = document.createElement('label');
+          label.className = 'check-item' + (checked ? ' done' : '');
+          label.innerHTML = `
+            <input type="checkbox" ${checked ? 'checked' : ''} />
+            <div>
+              <span class="check-text">${item.text}</span>
+              <span class="check-note">${item.note}</span>
+            </div>
+          `;
+          label.querySelector('input').addEventListener('change', e => {
+            doneMap[item.id] = e.target.checked;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch (err) {}
+            renderChecklist();
+          });
+          box.appendChild(label);
+        });
+        grid.appendChild(box);
+      });
+    }
+
+    renderChecklist();
+  </script>
+</body>
+</html>
