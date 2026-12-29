@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>六福临门 · 2027 新春六人局请柬</title>
-  <meta name="description" content="2027 丁未新春 6 人好友局：红/金穿搭 · 每人1份神秘盲盒 · Yes or No 动作挑战 · 红布照相馆" />
+  <title>六福临门 · 2027 新春六人雅集请柬</title>
+  <meta name="description" content="2027 丁未新春六人好友雅集请柬 · 红金穿搭 · 神秘盲盒 · 围炉火锅与调酒" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@300;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --crimson-top: #9e1713;
-      --crimson-mid: #740d0a;
-      --crimson-deep: #430403;
-      --gold-bright: #ffe8a8;
-      --gold-mid: #dfb056;
-      --gold-deep: #a67422;
-      --paper: #fcf6ea;
-      --paper-2: #f5e8d2;
-      --ink-dark: #331c16;
-      --ink-muted: #6f5348;
-      --ink-light: #fff8ec;
-      --ink-light-soft: rgba(255, 243, 222, 0.82);
-      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif CN", Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --bg-velvet: #3a090d;
+      --bg-deep: #210406;
+      --bg-card: rgba(20, 3, 5, 0.36);
+      --ivory: #f4ece0;
+      --ivory-soft: rgba(244, 236, 224, 0.72);
+      --ivory-faint: rgba(244, 236, 224, 0.42);
+      --gold: #d4b47c;
+      --gold-bright: #ebd2a2;
+      --gold-dim: rgba(212, 180, 124, 0.32);
+      --gold-line: rgba(212, 180, 124, 0.22);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
     }
 
     * {
@@ -34,13 +36,14 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background: #240202;
-      color: var(--ink-light);
+      background: #140203;
+      color: var(--ivory);
       font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Gold Dust Canvas */
-    #sparkle-canvas {
+    /* Subtle Ambient Gold Dust */
+    #dust-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -49,124 +52,125 @@
       z-index: 4;
     }
 
-    /* Mobile Stage Shell */
-    .app-shell {
+    /* Silk Paper Grain Overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Mobile Luxury Frame */
+    .shell {
       position: relative;
       width: 100%;
       height: 100dvh;
-      max-width: 460px;
+      max-width: 440px;
       margin: 0 auto;
       background:
-        radial-gradient(ellipse at 50% 12%, rgba(214, 48, 36, 0.45) 0%, transparent 55%),
-        linear-gradient(180deg, #8e1410 0%, #630907 52%, #3b0403 100%);
-      box-shadow: 0 0 90px rgba(0, 0, 0, 0.72);
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(128, 22, 28, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 40% at 50% 100%, rgba(105, 16, 22, 0.4) 0%, transparent 70%),
+        linear-gradient(180deg, #430a0f 0%, #2d0609 55%, #1d0305 100%);
+      box-shadow: 0 0 120px rgba(0, 0, 0, 0.85);
       overflow: hidden;
     }
 
-    @media (min-width: 500px) {
-      .app-shell {
-        border-left: 1px solid rgba(255, 232, 168, 0.22);
-        border-right: 1px solid rgba(255, 232, 168, 0.22);
+    @media (min-width: 480px) {
+      .shell {
+        border-left: 1px solid rgba(212, 180, 124, 0.16);
+        border-right: 1px solid rgba(212, 180, 124, 0.16);
       }
     }
 
-    /* Top Gold Reading Progress Bar */
-    .top-progress {
+    /* Ultra-thin Top Progress Line */
+    .progress-bar {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: rgba(255, 232, 168, 0.14);
-      z-index: 70;
+      height: 1.5px;
+      background: rgba(212, 180, 124, 0.12);
+      z-index: 60;
     }
-    .top-progress-fill {
+    .progress-fill {
       height: 100%;
-      width: 11.1%;
-      background: linear-gradient(90deg, #d99b32, #fff0ba);
-      transition: width 0.35s ease;
+      width: 10%;
+      background: linear-gradient(90deg, rgba(212, 180, 124, 0.4), var(--gold-bright));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Hanging SVG Lanterns (Subtle Festive Frame) */
-    .lantern-left, .lantern-right {
-      position: absolute;
-      top: -6px;
-      z-index: 15;
-      pointer-events: none;
-      transform-origin: top center;
-      opacity: 0.92;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
-    }
-    .lantern-left {
-      left: 14px;
-      animation: sway 4.2s ease-in-out infinite;
-    }
-    .lantern-right {
-      right: 14px;
-      animation: sway 4.8s ease-in-out infinite reverse;
-    }
-    @keyframes sway {
-      0%, 100% { transform: rotate(-3deg); }
-      50% { transform: rotate(3.5deg); }
-    }
-
-    /* Floating Vinyl BGM Button */
-    .bgm-pill {
+    /* Minimalist BGM Control */
+    .bgm-btn {
       position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      right: max(14px, calc((100vw - 460px) / 2 + 16px));
-      z-index: 80;
-      display: flex;
+      top: max(18px, env(safe-area-inset-top) + 6px);
+      right: max(18px, calc((100vw - 440px) / 2 + 20px));
+      z-index: 70;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(45, 4, 3, 0.78);
-      border: 1px solid rgba(255, 232, 168, 0.5);
+      gap: 8px;
+      background: rgba(25, 4, 6, 0.55);
+      border: 1px solid var(--gold-dim);
       color: var(--gold-bright);
-      padding: 5px 12px 5px 7px;
+      padding: 6px 12px;
       border-radius: 999px;
       backdrop-filter: blur(12px);
-      font-size: 12px;
-      font-weight: 700;
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 2px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.25s ease;
+    }
+    .bgm-btn:hover { border-color: var(--gold-bright); }
+
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+      width: 11px;
+    }
+    .eq i {
+      display: block;
+      width: 2px;
+      height: 3px;
+      background: var(--gold-bright);
+      transition: height 0.2s ease;
+    }
+    .eq.playing i:nth-child(1) { animation: eq 0.9s ease-in-out infinite; }
+    .eq.playing i:nth-child(2) { animation: eq 0.7s ease-in-out 0.2s infinite; }
+    .eq.playing i:nth-child(3) { animation: eq 1.1s ease-in-out 0.4s infinite; }
+    @keyframes eq {
+      0%, 100% { height: 3px; }
+      50% { height: 10px; }
     }
 
-    .vinyl {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #f9d982 0 26%, #450605 27% 60%, #c89232 61% 72%, #2a0303 73% 100%);
-      border: 1px solid rgba(255, 232, 168, 0.6);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .vinyl.spin { animation: spin 3.8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Right Progress Dots */
-    .progress-dots {
+    /* Right Hairline Index Dots */
+    .nav-dots {
       position: fixed;
-      right: max(8px, calc((100vw - 460px) / 2 + 8px));
+      right: max(10px, calc((100vw - 440px) / 2 + 10px));
       top: 50%;
       transform: translateY(-50%);
-      z-index: 60;
+      z-index: 50;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
     }
-    .dot-btn {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
+    .nav-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
       border: none;
-      background: rgba(255, 232, 168, 0.25);
+      background: rgba(212, 180, 124, 0.26);
       cursor: pointer;
-      transition: all 0.28s ease;
+      transition: all 0.35s ease;
+      padding: 0;
     }
-    .dot-btn.active {
-      height: 20px;
+    .nav-dot.active {
+      height: 18px;
+      border-radius: 2px;
       background: var(--gold-bright);
-      box-shadow: 0 0 8px rgba(255, 232, 168, 0.75);
     }
 
     /* Vertical Snap Deck */
@@ -179,11 +183,11 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       position: relative;
-      z-index: 5;
+      z-index: 6;
     }
     .deck::-webkit-scrollbar { display: none; }
 
-    /* Each Slide */
+    /* Fullscreen Slide */
     .slide {
       height: 100dvh;
       width: 100%;
@@ -193,806 +197,778 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: max(48px, env(safe-area-inset-top) + 34px) 22px max(60px, env(safe-area-inset-bottom) + 42px);
+      padding: max(56px, env(safe-area-inset-top) + 42px) 28px max(64px, env(safe-area-inset-bottom) + 44px);
       overflow: hidden;
     }
 
-    /* Double-Line Chinese Palace Frame */
-    .palace-frame {
+    /* Architectural Hairline Frame + Corner Brackets */
+    .frame {
       position: absolute;
-      inset: 11px;
-      border: 1px solid rgba(255, 232, 168, 0.28);
-      border-radius: 18px;
+      inset: 14px;
+      border: 1px solid rgba(212, 180, 124, 0.16);
       pointer-events: none;
     }
-    .palace-frame::after {
+    .frame::before, .frame::after {
       content: "";
       position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(255, 232, 168, 0.12);
-      border-radius: 14px;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(212, 180, 124, 0.55);
+      border-style: solid;
     }
+    .frame::before { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+    .frame::after { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
 
-    /* Bottom Auspicious Cloud SVG */
-    .cloud-bg {
+    /* Subtle Background Numeral / Character */
+    .bg-glyph {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -4px;
-      width: 100%;
-      opacity: 0.14;
-      pointer-events: none;
-    }
-
-    /* Vertical Watermark */
-    .watermark {
-      position: absolute;
-      right: -12px;
-      top: 10%;
+      right: 18px;
+      top: 12%;
       font-family: var(--serif);
-      font-size: 185px;
-      font-weight: 900;
-      color: rgba(255, 232, 168, 0.045);
+      font-size: 164px;
+      font-weight: 300;
+      color: rgba(212, 180, 124, 0.045);
       line-height: 1;
       pointer-events: none;
       user-select: none;
     }
 
-    /* Smooth Staggered Entrance */
-    .reveal {
+    /* Entrance Transitions */
+    .rv {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .slide.in-view .reveal { opacity: 1; transform: translateY(0); }
-    .slide.in-view .reveal.d2 { transition-delay: 0.1s; }
-    .slide.in-view .reveal.d3 { transition-delay: 0.2s; }
-    .slide.in-view .reveal.d4 { transition-delay: 0.3s; }
+    .slide.in-view .rv { opacity: 1; transform: translateY(0); }
+    .slide.in-view .rv.d2 { transition-delay: 0.12s; }
+    .slide.in-view .rv.d3 { transition-delay: 0.24s; }
+    .slide.in-view .rv.d4 { transition-delay: 0.36s; }
 
-    /* Bottom Swipe Hint */
-    .swipe-hint {
-      position: absolute;
-      bottom: max(16px, env(safe-area-inset-bottom) + 6px);
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-      color: rgba(255, 232, 168, 0.72);
-      font-size: 11px;
-      letter-spacing: 2px;
-      border: none;
-      background: none;
-      font-family: inherit;
-      cursor: pointer;
-      z-index: 10;
-    }
-    .swipe-arrow {
-      font-size: 13px;
-      animation: floatUp 1.6s ease-in-out infinite;
-    }
-    @keyframes floatUp {
-      0%, 100% { transform: translateY(0); opacity: 0.5; }
-      50% { transform: translateY(-4px); opacity: 1; }
-    }
-
-    /* Typography */
-    .chapter-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      align-self: flex-start;
+    /* Editorial Typography */
+    .eyebrow {
+      font-family: var(--display);
       font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--gold-bright);
-      border: 1px solid rgba(255, 232, 168, 0.38);
-      background: rgba(59, 4, 3, 0.45);
-      padding: 4px 12px;
-      border-radius: 999px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
       margin-bottom: 10px;
-    }
-
-    .title {
-      font-family: var(--serif);
-      font-size: clamp(27px, 7vw, 34px);
-      font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: 1.5px;
-      color: #fffaf0;
-      margin-bottom: 8px;
-    }
-
-    .title .gold {
-      background: linear-gradient(180deg, #fff5d1 0%, #f0c260 65%, #c98e27 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .lead {
-      font-size: 13.8px;
-      color: var(--ink-light-soft);
-      line-height: 1.65;
-      margin-bottom: 14px;
-    }
-
-    /* Rice-Paper Elevated Card (High Contrast & Luxury Feel) */
-    .paper-card {
-      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
-      color: var(--ink-dark);
-      border: 1.5px solid rgba(223, 176, 86, 0.85);
-      border-radius: 16px;
-      padding: 15px 16px;
-      box-shadow: 0 12px 28px rgba(36, 2, 2, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      margin-bottom: 12px;
-      position: relative;
-    }
-
-    .paper-card::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(190, 38, 32, 0.14);
-      border-radius: 12px;
-      pointer-events: none;
-    }
-
-    .paper-head {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 6px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--gold-dim);
     }
 
-    .seal-mini {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(145deg, #b8211a, #7d100c);
+    .h-title {
+      font-family: var(--serif);
+      font-size: clamp(25px, 6.4vw, 31px);
+      font-weight: 500;
+      letter-spacing: 3px;
+      line-height: 1.35;
+      color: var(--ivory);
+      margin-bottom: 10px;
+    }
+
+    .h-title em {
+      font-style: normal;
       color: var(--gold-bright);
-      font-family: var(--serif);
-      font-weight: 900;
-      font-size: 14px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(125, 16, 12, 0.28);
     }
 
-    .paper-title {
-      font-family: var(--serif);
-      font-size: 16.5px;
-      font-weight: 900;
-      color: #8b1410;
-      letter-spacing: 0.5px;
+    .h-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ivory-soft);
+      line-height: 1.78;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
     }
 
-    .paper-body {
-      font-size: 13.2px;
-      color: #4b3129;
-      line-height: 1.6;
+    .hairline {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      margin: 14px 0;
     }
 
-    .paper-body strong { color: #8b1410; }
-
-    /* Translucent Lacquer Card */
-    .lacquer-card {
-      background: rgba(45, 4, 3, 0.48);
-      border: 1px solid rgba(255, 232, 168, 0.34);
-      border-radius: 16px;
-      padding: 14px 15px;
-      backdrop-filter: blur(8px);
-      margin-bottom: 11px;
+    /* Editorial List & Cards */
+    .item-block {
+      padding: 13px 0;
+      border-top: 1px solid var(--gold-line);
+    }
+    .item-block:last-of-type {
+      border-bottom: 1px solid var(--gold-line);
     }
 
-    .lacquer-title {
+    .item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .item-num {
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .item-title {
       font-family: var(--serif);
       font-size: 15.5px;
-      font-weight: 800;
+      font-weight: 500;
+      letter-spacing: 1.5px;
       color: var(--gold-bright);
-      margin-bottom: 4px;
+      flex: 1;
     }
 
-    .lacquer-text {
-      font-size: 13px;
-      color: rgba(255, 245, 226, 0.88);
-      line-height: 1.58;
-    }
-
-    /* Buttons */
-    .gold-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #fce39d 0%, #dda136 65%, #b67a18 100%);
-      color: #430403;
-      border: 1px solid #fff2c7;
-      border-radius: 999px;
-      padding: 11px 22px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 900;
+    .item-tag {
+      font-size: 10.5px;
       letter-spacing: 1px;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-      transition: transform 0.16s ease;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
     }
-    .gold-btn:active { transform: scale(0.96); }
 
-    .outline-btn {
+    .item-body {
+      font-size: 12.6px;
+      font-weight: 300;
+      color: var(--ivory-soft);
+      line-height: 1.7;
+    }
+    .item-body strong {
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    /* Luxury Framed Interactive Box */
+    .luxury-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      padding: 18px 16px;
+      text-align: center;
+      margin: 12px 0 16px;
+      position: relative;
+    }
+    .luxury-box::before {
+      content: "◆";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2f060a;
+      color: var(--gold);
+      font-size: 10px;
+      padding: 0 8px;
+    }
+
+    .box-kicker {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .box-main {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      color: var(--gold-bright);
+      line-height: 1.48;
+      margin-bottom: 6px;
+    }
+    .box-sub {
+      font-size: 12.2px;
+      font-weight: 300;
+      color: var(--ivory-soft);
+      line-height: 1.65;
+    }
+
+    /* Buttons (Restrained Luxury) */
+    .btn-gold-line {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: rgba(255, 248, 234, 0.1);
+      gap: 8px;
+      background: rgba(212, 180, 124, 0.1);
       color: var(--gold-bright);
-      border: 1px solid rgba(255, 232, 168, 0.45);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-family: inherit;
+      border: 1px solid var(--gold);
+      padding: 10px 24px;
+      border-radius: 2px;
+      font-family: var(--serif);
       font-size: 13px;
-      font-weight: 700;
+      letter-spacing: 2.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-gold-line:hover, .btn-gold-line:active {
+      background: var(--gold);
+      color: #240406;
+    }
+
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--ivory-soft);
+      border: 1px solid var(--gold-line);
+      padding: 9px 20px;
+      border-radius: 2px;
+      font-family: var(--serif);
+      font-size: 12.5px;
+      letter-spacing: 2px;
       cursor: pointer;
     }
 
-    /* Slide 1: Cover */
-    .cover-slide {
+    /* ================= Slide 1: Luxury Cover ================= */
+    .cover {
       text-align: center;
       align-items: center;
     }
 
-    .cover-year {
-      font-family: var(--serif);
-      font-size: 13px;
-      letter-spacing: 5px;
-      color: var(--gold-bright);
-      margin-bottom: 14px;
-      opacity: 0.92;
-    }
-
-    .cover-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      margin: 4px 0 12px;
-    }
-
-    .vertical-tag {
-      writing-mode: vertical-rl;
-      font-family: var(--serif);
-      font-size: 12px;
-      letter-spacing: 4px;
-      color: var(--gold-bright);
-      border: 1px solid rgba(255, 232, 168, 0.4);
-      padding: 8px 4px;
-      border-radius: 6px;
-      background: rgba(67, 4, 3, 0.45);
-    }
-
-    .cover-h1 {
-      font-family: var(--serif);
-      font-size: 46px;
-      font-weight: 900;
-      letter-spacing: 6px;
-      line-height: 1.18;
-      background: linear-gradient(180deg, #fff8de 0%, #f3c868 58%, #c98b21 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-    }
-
-    .cover-subtitle {
-      font-size: 13.5px;
-      letter-spacing: 3px;
-      color: rgba(255, 240, 212, 0.88);
-      margin-bottom: 26px;
-    }
-
-    /* Wax Seal Open Button */
-    .wax-seal {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 2.5px solid #fff0be;
-      background: radial-gradient(circle at 32% 28%, #fce29a 0%, #d6962a 65%, #93580a 100%);
-      color: #4a0604;
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      padding-left: 4px;
-      cursor: pointer;
-      position: relative;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 0 8px rgba(255, 232, 168, 0.14);
-      animation: sealGlow 2.4s ease-in-out infinite;
-    }
-
-    .wax-seal::after {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 1px dashed rgba(74, 6, 4, 0.35);
-    }
-
-    @keyframes sealGlow {
-      0%, 100% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 0 7px rgba(255, 232, 168, 0.14); }
-      50% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 0 15px rgba(255, 232, 168, 0.24); }
-    }
-
-    .cover-pills {
-      margin-top: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .cover-pill {
-      font-size: 11.5px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(52, 4, 3, 0.52);
-      border: 1px solid rgba(255, 232, 168, 0.32);
-      color: var(--gold-bright);
-    }
-
-    /* Steps */
-    .step-list { display: grid; gap: 8px; margin-bottom: 12px; }
-    .step-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      background: rgba(45, 4, 3, 0.48);
-      border: 1px solid rgba(255, 232, 168, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.8px;
-      line-height: 1.52;
-    }
-    .step-num {
-      width: 21px;
-      height: 21px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fbe097, #cf9127);
-      color: #430403;
-      font-weight: 900;
-      font-size: 11.5px;
+    .crest {
+      width: 58px;
+      height: 58px;
+      border: 1px solid var(--gold-dim);
+      transform: rotate(45deg);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .crest::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(212, 180, 124, 0.45);
+    }
+    .crest span {
+      transform: rotate(-45deg);
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--gold-bright);
+      font-weight: 500;
     }
 
-    /* 2x2 Env Grid */
+    .cover-en {
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: 4.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: 12px;
+      padding-left: 12px;
+      color: var(--ivory);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .cover-sub {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 4px;
+      padding-left: 4px;
+      color: var(--gold-bright);
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    /* Fine Circular Seal Button */
+    .open-seal {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 180, 124, 0.16) 0%, rgba(212, 180, 124, 0.04) 70%);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 5px;
+      padding-left: 5px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .open-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 180, 124, 0.38);
+    }
+    .open-seal::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 180, 124, 0.22);
+      animation: breathe 2.8s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+
+    .cover-foot {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--ivory-faint);
+    }
+
+    /* 2x2 Editorial Grid (Environment) */
     .env-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .env-tile {
-      background: linear-gradient(180deg, rgba(252, 246, 234, 0.96), rgba(245, 232, 210, 0.94));
-      color: var(--ink-dark);
-      border: 1px solid rgba(223, 176, 86, 0.8);
-      border-radius: 14px;
-      padding: 11px 12px;
-      box-shadow: 0 6px 18px rgba(36, 2, 2, 0.24);
+    .env-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-line);
+      padding: 12px;
     }
-    .env-tile .eh {
-      font-family: var(--serif);
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #8b1410;
+    .env-cell .ec-num {
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
       margin-bottom: 3px;
     }
-    .env-tile p {
-      font-size: 11.8px;
-      color: #54372e;
-      line-height: 1.46;
+    .env-cell .ec-title {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .env-cell p {
+      font-size: 11.6px;
+      font-weight: 300;
+      color: var(--ivory-soft);
+      line-height: 1.55;
     }
 
     /* Checklist */
     .check-scroll {
-      max-height: 45dvh;
+      max-height: 46dvh;
       overflow-y: auto;
-      padding-right: 4px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--gold-line);
     }
-    .check-item {
+    .check-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      margin-bottom: 7px;
-      border-radius: 12px;
-      background: rgba(252, 246, 234, 0.95);
-      color: var(--ink-dark);
-      border: 1px solid rgba(223, 176, 86, 0.72);
-      font-size: 12.8px;
-      font-weight: 600;
+      gap: 11px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--gold-line);
+      font-size: 12.6px;
+      font-weight: 300;
+      color: var(--ivory-soft);
+      line-height: 1.55;
       cursor: pointer;
     }
-    .check-item input {
-      margin-top: 2px;
-      width: 16px;
-      height: 16px;
-      accent-color: #9e1713;
+    .check-row input {
+      margin-top: 3px;
+      width: 14px;
+      height: 14px;
+      accent-color: #c8a46b;
       flex-shrink: 0;
     }
-    .check-item.done span {
+    .check-row.done span {
       text-decoration: line-through;
-      opacity: 0.48;
+      opacity: 0.4;
+    }
+
+    /* Bottom Swipe Cue */
+    .swipe-cue {
+      position: absolute;
+      bottom: max(20px, env(safe-area-inset-bottom) + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: none;
+      border: none;
+      color: var(--ivory-faint);
+      font-family: var(--serif);
+      font-size: 10.5px;
+      letter-spacing: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .swipe-line {
+      width: 1px;
+      height: 14px;
+      background: linear-gradient(180deg, transparent, var(--gold));
+      animation: linePulse 1.8s ease-in-out infinite;
+    }
+    @keyframes linePulse {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
     }
   </style>
 </head>
 <body>
-  <canvas id="sparkle-canvas"></canvas>
+  <canvas id="dust-canvas"></canvas>
+  <div class="grain"></div>
 
-  <!-- Floating BGM Controller -->
-  <button class="bgm-pill" id="btn-bgm" title="播放/暂停《新年好》">
-    <span class="vinyl" id="vinyl"></span>
-    <span id="bgm-text">新年好</span>
+  <!-- Minimalist BGM Controller -->
+  <button class="bgm-btn" id="btn-bgm" title="播放/暂停《新年好》">
+    <span class="eq" id="eq"><i></i><i></i><i></i></span>
+    <span id="bgm-label">新年好</span>
   </button>
 
-  <!-- Right Progress Dots -->
-  <nav class="progress-dots" id="progress-dots" aria-label="环节导航"></nav>
+  <!-- Right Hairline Dots -->
+  <nav class="nav-dots" id="nav-dots" aria-label="章节导航"></nav>
 
-  <div class="app-shell">
-    <div class="top-progress"><div class="top-progress-fill" id="top-progress-fill"></div></div>
-
-    <!-- Decorative Hanging SVG Lanterns -->
-    <svg class="lantern-left" width="44" height="72" viewBox="0 0 44 72" fill="none">
-      <line x1="22" y1="0" x2="22" y2="12" stroke="#F5D383" stroke-width="1.5"/>
-      <rect x="15" y="11" width="14" height="4" rx="1.5" fill="#E6B24E"/>
-      <ellipse cx="22" cy="30" rx="17" ry="16" fill="url(#lg1)" stroke="#F5D383" stroke-width="1.2"/>
-      <ellipse cx="22" cy="30" rx="9" ry="16" stroke="#F5D383" stroke-width="0.9" stroke-opacity="0.55"/>
-      <rect x="15" y="45" width="14" height="4" rx="1.5" fill="#E6B24E"/>
-      <line x1="22" y1="49" x2="22" y2="66" stroke="#F5D383" stroke-width="1.6"/>
-      <line x1="19" y1="51" x2="17" y2="64" stroke="#E6B24E" stroke-width="1"/>
-      <line x1="25" y1="51" x2="27" y2="64" stroke="#E6B24E" stroke-width="1"/>
-      <defs>
-        <radialGradient id="lg1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 24) rotate(50) scale(24)">
-          <stop stop-color="#E8382B"/>
-          <stop offset="1" stop-color="#8A0E0A"/>
-        </radialGradient>
-      </defs>
-    </svg>
-
-    <svg class="lantern-right" width="38" height="62" viewBox="0 0 44 72" fill="none">
-      <line x1="22" y1="0" x2="22" y2="12" stroke="#F5D383" stroke-width="1.5"/>
-      <rect x="15" y="11" width="14" height="4" rx="1.5" fill="#E6B24E"/>
-      <ellipse cx="22" cy="30" rx="17" ry="16" fill="url(#lg2)" stroke="#F5D383" stroke-width="1.2"/>
-      <ellipse cx="22" cy="30" rx="9" ry="16" stroke="#F5D383" stroke-width="0.9" stroke-opacity="0.55"/>
-      <rect x="15" y="45" width="14" height="4" rx="1.5" fill="#E6B24E"/>
-      <line x1="22" y1="49" x2="22" y2="66" stroke="#F5D383" stroke-width="1.6"/>
-      <defs>
-        <radialGradient id="lg2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 24) rotate(50) scale(24)">
-          <stop stop-color="#E8382B"/>
-          <stop offset="1" stop-color="#8A0E0A"/>
-        </radialGradient>
-      </defs>
-    </svg>
+  <div class="shell">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
     <main class="deck" id="deck">
 
-      <!-- SLIDE 1: Cover -->
-      <section class="slide cover-slide in-view" data-label="请柬">
-        <div class="palace-frame"></div>
-        <div class="watermark">福</div>
+      <!-- 01 · COVER -->
+      <section class="slide cover in-view" data-label="请柬">
+        <div class="frame"></div>
+        <div class="crest rv"><span>福</span></div>
+        <div class="cover-en rv">Chinese New Year Gathering · 2027</div>
+        <h1 class="cover-title rv d2">六福临门</h1>
+        <div class="cover-sub rv d2">新春六人雅集 · 官方节目单</div>
 
-        <div class="cover-year reveal">丙午辞岁 · 丁未迎新 · 2027</div>
-        <div class="cover-title-wrap reveal d2">
-          <span class="vertical-tag">六人老友局</span>
-          <h1 class="cover-h1">六福<br/>临门</h1>
-          <span class="vertical-tag">新春节目单</span>
-        </div>
-        <div class="cover-subtitle reveal d2">火锅 · 调酒 · 游戏 · 拍大片 · 拆盲盒</div>
+        <button class="open-seal rv d3" id="btn-enter">启封</button>
 
-        <button class="wax-seal reveal d3" id="btn-enter">拆封</button>
-
-        <div class="cover-pills reveal d4">
-          <span class="cover-pill">红/金元素穿搭</span>
-          <span class="cover-pill">1份神秘盲盒</span>
-          <span class="cover-pill">2道火锅菜</span>
-          <span class="cover-pill">♪ 新年好 BGM</span>
+        <div class="cover-foot rv d4">
+          <span>红金穿搭</span>
+          <span>◆</span>
+          <span>神秘盲盒</span>
+          <span>◆</span>
+          <span>围炉调酒</span>
         </div>
 
-        <svg class="cloud-bg" viewBox="0 0 460 70" fill="none">
-          <path d="M0 70V42C30 22 68 22 96 42C120 18 164 16 196 40C226 16 270 18 298 42C328 20 374 20 404 42C424 28 446 28 460 36V70H0Z" fill="#FFE8A8"/>
-        </svg>
-
-        <button class="swipe-hint" onclick="goSlide(1)">
-          <span class="swipe-arrow">⌃</span>
-          <span>点击拆封或上滑</span>
+        <button class="swipe-cue" onclick="goSlide(1)">
+          <span class="swipe-line"></span>
+          <span>轻启或上滑</span>
         </button>
       </section>
 
-      <!-- SLIDE 2: Must-Know Rules -->
-      <section class="slide" data-label="赴约铁律">
-        <div class="palace-frame"></div>
-        <div class="watermark">礼</div>
-        <div class="chapter-tag reveal">✦ 赴约须知 · 必看三条</div>
-        <h2 class="title reveal d2">赴约前，只需准备<br/><span class="gold">这三件事</span></h2>
-        <p class="lead reveal d2" style="margin-bottom:10px;">酒水锅底与氛围全已备好，带着好心情准时赴约！</p>
+      <!-- 02 · INVITATION NOTES -->
+      <section class="slide" data-label="赴约须知">
+        <div class="frame"></div>
+        <div class="bg-glyph">礼</div>
+        <div class="eyebrow rv">Invitation Notes · 01</div>
+        <h2 class="h-title rv d2">赴约三件<em>必携</em></h2>
+        <p class="h-desc rv d2">锅底、基酒与满室年味均已备妥，只需带上以下三件，准时赴约。</p>
 
-        <div class="paper-card reveal d3" style="padding:12px 14px;margin-bottom:9px;">
-          <div class="paper-head" style="margin-bottom:4px;">
-            <div class="seal-mini">衣</div>
-            <div class="paper-title" style="font-size:15.5px;">穿搭主题：红 / 金元素</div>
+        <div class="rv d3">
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">01</span>
+              <span class="item-title">穿搭主题 · 红 / 金元素</span>
+              <span class="item-tag">DRESS CODE</span>
+            </div>
+            <p class="item-body">身上携带一处<strong>红色或金色</strong>点缀（毛衣、围巾、发饰、袜子皆可），与暖光及红绒布景相映成画。</p>
           </div>
-          <div class="paper-body" style="font-size:12.6px;">
-            身上带一点<strong>红色或金色</strong>即可（毛衣、围巾、袜子、发卡都算），配暖光与红布照相馆出片率 100%！
+
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">02</span>
+              <span class="item-title">赴约必备 · 神秘盲盒 1 份</span>
+              <span class="item-tag">30—50 RMB</span>
+            </div>
+            <p class="item-body">提前包装妥当、<strong>不署名</strong>，仅附一句悬念签语。压轴按<strong>福气币排名，币多者先挑先领</strong>。</p>
+          </div>
+
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">03</span>
+              <span class="item-title">围炉火锅 · 自带涮菜 2 道</span>
+              <span class="item-tag">群内接龙</span>
+            </div>
+            <p class="item-body">六人凑齐<strong>十二道心仪涮菜</strong>（肥牛、虾滑、毛肚、时蔬等），提前在群内接龙避免撞菜。</p>
           </div>
         </div>
 
-        <div class="paper-card reveal d3" style="padding:12px 14px;margin-bottom:9px;">
-          <div class="paper-head" style="margin-bottom:4px;">
-            <div class="seal-mini">盒</div>
-            <div class="paper-title" style="font-size:15.5px;">赴约必备：1 个神秘盲盒</div>
-          </div>
-          <div class="paper-body" style="font-size:12.6px;">
-            预算 <strong>30 - 50 元</strong>，包好<strong>不写名字</strong>只贴悬念标签。压轴按<strong>福气币排名，币多先挑先领</strong>！
-          </div>
-        </div>
-
-        <div class="paper-card reveal d4" style="padding:12px 14px;margin-bottom:0;">
-          <div class="paper-head" style="margin-bottom:4px;">
-            <div class="seal-mini">菜</div>
-            <div class="paper-title" style="font-size:15.5px;">围炉火锅：每人自带 2 个菜</div>
-          </div>
-          <div class="paper-body" style="font-size:12.6px;">
-            6 人凑齐 <strong>12 道硬核涮菜</strong>（肥牛、虾滑、毛肚、响铃卷、时蔬等），提前在群里接龙报菜名防止撞菜！
-          </div>
-        </div>
-
-        <button class="swipe-hint" onclick="goSlide(2)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑进入第一幕</span>
+        <button class="swipe-cue" onclick="goSlide(2)">
+          <span class="swipe-line"></span>
+          <span>第一幕 · 入席</span>
         </button>
       </section>
 
-      <!-- SLIDE 3: Act 1 - Fortune & Secret Mission -->
+      <!-- 03 · ACT I: FORTUNE & SECRET MISSION -->
       <section class="slide" data-label="第一幕">
-        <div class="palace-frame"></div>
-        <div class="watermark">签</div>
-        <div class="chapter-tag reveal">第一幕 · 14:30 - 15:30</div>
-        <h2 class="title reveal d2">进门摇签 &<br/><span class="gold">秘密隐藏任务</span></h2>
-        <p class="lead reveal d2">
-          进门先领 <strong>10 枚初始福气币</strong>、手写一张暴富福字，再悄悄领 1 条贯穿全场的秘密任务（完成暴击 +6 🪙），整场暗中整活！
+        <div class="frame"></div>
+        <div class="bg-glyph">壹</div>
+        <div class="eyebrow rv">Act I · 14:30 — 15:30</div>
+        <h2 class="h-title rv d2">入席摇签与<em>暗线任务</em></h2>
+        <p class="h-desc rv d2">
+          入席即领 <strong>10 枚初始福气币</strong>，提笔手写迷你福字，再私下抽取一条贯穿全场的秘密任务（达成赠 6 枚福币）。
         </p>
 
-        <div class="paper-card reveal d3" style="text-align:center;padding:18px 16px;">
-          <div style="font-size:11.5px;color:#a67422;font-weight:800;letter-spacing:2px;margin-bottom:6px;" id="fortune-level">2027 丁未新春签筒 · 行前试摇</div>
-          <div style="font-family:var(--serif);font-size:21px;font-weight:900;color:#8b1410;margin-bottom:6px;" id="fortune-title">点下方摇一支新年开运签</div>
-          <div style="font-size:12.8px;color:#5c3f36;line-height:1.55;" id="fortune-desc">摇完截图发群里，提前测测谁是今年天选锦鲤！</div>
+        <div class="luxury-box rv d3">
+          <div class="box-kicker" id="fortune-level">2027 丁未签筒 · 行前试摇</div>
+          <div class="box-main" id="fortune-title">轻触下方，摇一支新年上签</div>
+          <div class="box-sub" id="fortune-desc">摇出你的新年运势关键词，截图发群提前预热。</div>
         </div>
 
-        <div class="reveal d4" style="text-align:center;margin-top:4px;">
-          <button class="gold-btn" id="btn-fortune">摇一支 2027 开运签</button>
+        <div class="rv d4" style="text-align:center;">
+          <button class="btn-gold-line" id="btn-fortune">摇取 2027 开运签</button>
         </div>
 
-        <button class="swipe-hint" onclick="goSlide(3)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑进入第二幕</span>
+        <button class="swipe-cue" onclick="goSlide(3)">
+          <span class="swipe-line"></span>
+          <span>第二幕 · 博戏</span>
         </button>
       </section>
 
-      <!-- SLIDE 4: Act 2 - Yes or No Action Challenge -->
+      <!-- 04 · ACT II: YES OR NO ACTION CHALLENGE -->
       <section class="slide" data-label="Yes or No">
-        <div class="palace-frame"></div>
-        <div class="watermark">戏</div>
-        <div class="chapter-tag reveal">第二幕 · 15:30 - 17:15 · 核心主游戏</div>
-        <h2 class="title reveal d2">Yes or No<br/><span class="gold">极限动作挑战</span></h2>
-        <p class="lead reveal d2">6 人轮流上场！1 人盲做指定动作，其余 5 人全程只能回答 <strong>Yes</strong> 或 <strong>No</strong>。</p>
+        <div class="frame"></div>
+        <div class="bg-glyph">贰</div>
+        <div class="eyebrow rv">Act II · 15:30 — 17:15</div>
+        <h2 class="h-title rv d2">Yes or No <em>极限动作挑战</em></h2>
+        <p class="h-desc rv d2">六人轮流登台。一人盲试指定动作，其余五人全场仅能回应 Yes 或 No。</p>
 
-        <div class="step-list reveal d3">
-          <div class="step-row">
-            <span class="step-num">1</span>
-            <span>当前挑战者暂时回避，其余 5 人商定一个<strong>指定目标动作</strong>。</span>
+        <div class="rv d3">
+          <div class="item-block">
+            <div class="item-head"><span class="item-num">I</span><span class="item-title">暗定目标动作</span></div>
+            <p class="item-body">当轮挑战者暂避，其余五人共同商定一个极具画面感的<strong>指定动作</strong>。</p>
           </div>
-          <div class="step-row">
-            <span class="step-num">2</span>
-            <span>挑战者回来后不断尝试各种动作，其他人<strong>只能说「Yes」或「No」</strong>，绝不多提示一个字！</span>
-          </div>
-          <div class="step-row">
-            <span class="step-num">3</span>
-            <span>限时内完成指定动作即过关（<strong>+4 🪙</strong>），每人轮流挑战一轮，全程爆笑！</span>
+          <div class="item-block">
+            <div class="item-head"><span class="item-num">II</span><span class="item-title">唯言 Yes / No</span></div>
+            <p class="item-body">挑战者归位后不断试探动作，旁人<strong>只能回答 Yes 或 No</strong>，严禁多言提示。限时达成赠 <strong>4 枚福币</strong>。</p>
           </div>
         </div>
 
-        <div class="paper-card reveal d4" style="padding:13px 14px;text-align:center;margin-bottom:0;">
-          <div style="font-size:11px;color:#a67422;font-weight:800;letter-spacing:1.5px;margin-bottom:4px;">动作题库预告参考</div>
-          <div id="action-sample" style="font-size:13.5px;font-weight:700;color:#8b1410;line-height:1.5;margin-bottom:9px;">
-            「把桌上的橘子顶在头顶转一圈，再向左边的人抱拳说新年发财」
+        <div class="luxury-box rv d4" style="padding:14px 14px;margin-bottom:0;">
+          <div class="box-kicker">动作题库预告</div>
+          <div class="box-main" id="action-sample" style="font-size:14.2px;margin-bottom:10px;">
+            「将桌上橘子顶于头顶旋转一圈，再向左侧友人抱拳道声新年发财」
           </div>
-          <button class="gold-btn" id="btn-action-next" style="padding:6px 15px;font-size:12px;">换一个动作示例</button>
+          <button class="btn-subtle" id="btn-action-next" style="padding:6px 16px;font-size:11.5px;">换一则动作示例</button>
         </div>
 
-        <button class="swipe-hint" onclick="goSlide(4)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑进入第三幕</span>
+        <button class="swipe-cue" onclick="goSlide(4)">
+          <span class="swipe-line"></span>
+          <span>第三幕 · 围炉调酒</span>
         </button>
       </section>
 
-      <!-- SLIDE 5: Act 3 - Hotpot & Cocktail Lab -->
+      <!-- 05 · ACT III: HOTPOT & COCKTAIL LAB -->
       <section class="slide" data-label="火锅调酒">
-        <div class="palace-frame"></div>
-        <div class="watermark">醉</div>
-        <div class="chapter-tag reveal">第三幕 · 17:30 - 19:30</div>
-        <h2 class="title reveal d2">围炉火锅 &<br/><span class="gold">新春微醺调酒局</span></h2>
-        <p class="lead reveal d2" style="margin-bottom:10px;">12 道自选火锅菜热气腾腾上桌，再亲手调一杯专属 2027 新年特调！</p>
+        <div class="frame"></div>
+        <div class="bg-glyph">叁</div>
+        <div class="eyebrow rv">Act III · 17:30 — 19:30</div>
+        <h2 class="h-title rv d2">围炉火锅与<em>新春调酒局</em></h2>
+        <p class="h-desc rv d2">十二道自选涮菜热气腾腾，再亲手调一杯 2027 专属微醺特调。</p>
 
-        <div class="paper-card reveal d3" style="padding:13px 15px;margin-bottom:10px;">
-          <div class="paper-head">
-            <div class="seal-mini">锅</div>
-            <div class="paper-title">热辣鸳鸯锅 · 每人自带 2 个菜</div>
+        <div class="rv d3">
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">01</span>
+              <span class="item-title">热辣鸳鸯锅 · 每人 2 道菜</span>
+              <span class="item-tag">DINNER</span>
+            </div>
+            <p class="item-body">提前备妥双味锅底与秘制蘸料，六人各携 <strong>2 道心水涮菜</strong>，围炉叙旧、暖胃迎新。</p>
           </div>
-          <div class="paper-body">
-            锅底与蘸料提前备齐，6 人各自带 <strong>2 道最爱涮菜</strong>拼出丰盛年夜火锅！边涮边聊一年近况，暖胃又热闹。
+
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">02</span>
+              <span class="item-title">好友调酒角 · 2027 新春特调</span>
+              <span class="item-tag">最佳调酒 +3 币</span>
+            </div>
+            <p class="item-body">
+              备齐金酒、伏特加、青梅酒，搭配汤力水、蔓越莓、橙汁、养乐多与冰球迷迭香（同步提供无酒精 Mocktail）。
+              推荐灵感：<strong>「红火蔓越莓」「暴富金汤力」「青梅气泡」</strong>，全员票选今夜最佳调酒师！
+            </p>
           </div>
         </div>
 
-        <div class="paper-card reveal d4" style="padding:13px 15px;margin-bottom:0;">
-          <div class="paper-head">
-            <div class="seal-mini">酒</div>
-            <div class="paper-title">好友调酒角 · 2027 专属特调</div>
-          </div>
-          <div class="paper-body">
-            备好金酒/伏特加/青梅酒 + 汤力水/蔓越莓/橙汁/养乐多 + 冰球、迷迭香与冻干橙片。每人自由调制一杯（支持无酒精 Mocktail）：如<strong>「红红火火蔓越莓」「暴富金汤力」「好运青梅气泡」</strong>，全员票选“最佳调酒师”奖 <strong>+3 🪙</strong>！
-          </div>
-        </div>
-
-        <button class="swipe-hint" onclick="goSlide(5)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑进入新年游戏局</span>
+        <button class="swipe-cue" onclick="goSlide(5)">
+          <span class="swipe-line"></span>
+          <span>第四幕 · 游园博戏</span>
         </button>
       </section>
 
-      <!-- SLIDE 6: Act 4A - Undercover & Chopsticks Gold -->
-      <section class="slide" data-label="年味游戏①">
-        <div class="palace-frame"></div>
-        <div class="watermark">戏</div>
-        <div class="chapter-tag reveal">第四幕（上）· 19:30 - 20:30</div>
-        <h2 class="title reveal d2">年味谁是卧底 &<br/><span class="gold">巧手夹元宝</span></h2>
-        <p class="lead reveal d2">端着自己刚调好的新年特调，开启演技与手速双倍狂欢！</p>
+      <!-- 06 · ACT IV-A: UNDERCOVER & GOLD CHOPSTICKS -->
+      <section class="slide" data-label="年味游戏上">
+        <div class="frame"></div>
+        <div class="bg-glyph">肆</div>
+        <div class="eyebrow rv">Act IV-A · 19:30 — 20:30</div>
+        <h2 class="h-title rv d2">谁是卧底与<em>巧手夹元宝</em></h2>
+        <p class="h-desc rv d2">手执特调微醺入局，演技交锋与极速手速轮番上演。</p>
 
-        <div class="paper-card reveal d3">
-          <div class="paper-head">
-            <div class="seal-mini">演</div>
-            <div class="paper-title">年味谁是卧底（6人黄金局）</div>
+        <div class="rv d3">
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">01</span>
+              <span class="item-title">年味谁是卧底 · 六人黄金局</span>
+              <span class="item-tag">胜方 +3 币</span>
+            </div>
+            <p class="item-body"><strong>4 平民 + 1 卧底 + 1 白板</strong>，定制过年词库（红包与彩票、压岁钱与年终奖、拜年与讨债），白板全凭临场演技周旋。</p>
           </div>
-          <div class="paper-body">
-            <strong>4 平民 + 1 卧底 + 1 白板</strong>，定制过年词库（如「红包 vs 彩票」「压岁钱 vs 年终奖」「拜年 vs 讨债」），白板全靠演技硬编！胜方每人 <strong>+3 🪙</strong>。
+
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">02</span>
+              <span class="item-title">30 秒「巧手夹元宝」</span>
+              <span class="item-tag">冠军 +4 币</span>
+            </div>
+            <p class="item-body">寓意招财进宝。限时 30 秒以筷夹取<strong>巧克力金币、开心果与小橘子</strong>入聚宝盆，落桌不计，最多者独揽彩头。</p>
           </div>
         </div>
 
-        <div class="lacquer-card reveal d4">
-          <div class="lacquer-title">✦ 30秒「巧手夹元宝」极速赛</div>
-          <div class="lacquer-text">
-            寓意“招财进宝”！6 人分两轮计时 30 秒，用筷子把碗里的<strong>巧克力金币 / 开心果 / 小橘子</strong>夹进聚宝盆，掉桌上不算，数量最多者独揽 <strong>+4 🪙</strong>，手忙脚乱超搞笑！
-          </div>
-        </div>
-
-        <button class="swipe-hint" onclick="goSlide(6)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑看更多新年游戏</span>
+        <button class="swipe-cue" onclick="goSlide(6)">
+          <span class="swipe-line"></span>
+          <span>更多新年游艺</span>
         </button>
       </section>
 
-      <!-- SLIDE 7: Act 4B - Festive CNY Mini Games -->
-      <section class="slide" data-label="年味游戏②">
-        <div class="watermark">财</div>
-        <div class="palace-frame"></div>
-        <div class="chapter-tag reveal">第四幕（下）· 20:30 - 21:30</div>
-        <h2 class="title reveal d2">新年氛围三连玩<br/><span class="gold">财运手气拉满</span></h2>
-        <p class="lead reveal d2" style="margin-bottom:10px;">零门槛、超喜庆，最适合微醺时段把过年气氛推向顶点！</p>
+      <!-- 07 · ACT IV-B: CNY FESTIVE GAMES -->
+      <section class="slide" data-label="年味游戏下">
+        <div class="frame"></div>
+        <div class="bg-glyph">财</div>
+        <div class="eyebrow rv">Act IV-B · 20:30 — 21:30</div>
+        <h2 class="h-title rv d2">新春雅兴<em>三连游艺</em></h2>
+        <p class="h-desc rv d2">零门槛、满堂彩，伴着微醺把过年财运与笑声推向顶点。</p>
 
-        <div class="step-list reveal d3">
-          <div class="step-row">
-            <span class="step-num">1</span>
-            <span><strong>🧧 财神刮刮乐 & 红包接龙：</strong>6-10 张 10 元实体刮刮乐当游戏彩头；外加群里 6 轮 6.66 元拼手气红包接龙，手气最佳继续发，沾满新年财运！</span>
+        <div class="rv d3">
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">01</span>
+              <span class="item-title">财神刮刮乐 & 红包接龙</span>
+              <span class="item-tag">财运彩头</span>
+            </div>
+            <p class="item-body">备好 6—10 张 10 元实体刮刮乐作奖池；穿插群内 6 轮 6.66 元拼手气红包接龙，手气最佳续发沾喜气。</p>
           </div>
-          <div class="step-row">
-            <span class="step-num">2</span>
-            <span><strong>🎵 贺岁金曲听前奏抢答：</strong>放 5 秒过年神曲与华语经典前奏（《恭喜发财》《好运来》《难忘今宵》等），抢答歌名并齐唱一句，答对 <strong>+2 🪙</strong>！</span>
+
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">02</span>
+              <span class="item-title">贺岁金曲 · 前奏抢答</span>
+              <span class="item-tag">答对 +2 币</span>
+            </div>
+            <p class="item-body">播放 5 秒贺岁神曲与华语经典前奏（《恭喜发财》《好运来》《难忘今宵》等），抢答歌名并齐唱一句。</p>
           </div>
-          <div class="step-row">
-            <span class="step-num">3</span>
-            <span><strong>🎲 微醺大话骰 / 新春逛三园：</strong>端起特调来几局大话骰，或拍手玩「年货园 / 春晚园」逛三园，卡壳抿一口特调或讲一句方言吉祥话！</span>
+
+          <div class="item-block">
+            <div class="item-head">
+              <span class="item-num">03</span>
+              <span class="item-title">微醺大话骰 / 新春逛三园</span>
+              <span class="item-tag">酒桌助兴</span>
+            </div>
+            <p class="item-body">摇骰吹牛或拍手接龙「年货园 / 春晚园」，卡壳者浅酌一口特调，或以家乡话献一句吉祥祝词。</p>
           </div>
         </div>
 
-        <button class="swipe-hint" onclick="goSlide(7)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑看环境氛围布置</span>
+        <button class="swipe-cue" onclick="goSlide(7)">
+          <span class="swipe-line"></span>
+          <span>空间美学 · 环境布置</span>
         </button>
       </section>
 
-      <!-- SLIDE 7: Environment & Atmosphere -->
-      <section class="slide" data-label="环境氛围">
-        <div class="palace-frame"></div>
-        <div class="watermark">境</div>
-        <div class="chapter-tag reveal">✦ 空间美学 · 百元造出暖春小馆</div>
-        <h2 class="title reveal d2">过年环境 &<br/><span class="gold">红布照相馆</span></h2>
-        <p class="lead reveal d2" style="margin-bottom:10px;">关掉惨白吸顶灯，用暖光、红绒布、红果枝与热红酒香，把客厅变成出片圣地。</p>
+      <!-- 08 · ENVIRONMENT & PHOTO STUDIO -->
+      <section class="slide" data-label="环境美学">
+        <div class="frame"></div>
+        <div class="bg-glyph">境</div>
+        <div class="eyebrow rv">Atmosphere · Space Design</div>
+        <h2 class="h-title rv d2">空间营造与<em>红布照相馆</em></h2>
+        <p class="h-desc rv d2" style="margin-bottom:12px;">熄灭冷白顶灯，以暖光、丝绒红、冬青果枝与柑橘酒香，营造私享暖春客厅。</p>
 
-        <div class="env-grid reveal d3">
-          <div class="env-tile">
-            <div class="eh">一 · 入户迎宾角</div>
-            <p>烫金迷你春联 + 金桔糖果盒 + 手写“六福临门”立牌，推门即入年味。</p>
+        <div class="env-grid rv d3">
+          <div class="env-cell">
+            <div class="ec-num">ZONE 01</div>
+            <div class="ec-title">入户迎宾角</div>
+            <p>烫金迷你春联、新鲜金桔糖果盘与手写立牌，推门即入年景。</p>
           </div>
-          <div class="env-tile">
-            <div class="eh">二 · 围炉主桌区</div>
-            <p>酒红桌旗 + 冬青红果/银柳花束 + 暖黄铜线串灯 + 座位姓名签与福币。</p>
+          <div class="env-cell">
+            <div class="ec-num">ZONE 02</div>
+            <div class="ec-title">围炉主桌区</div>
+            <p>酒红桌旗、冬青红果花瓶、暖黄铜线串灯与席位姓名签。</p>
           </div>
-          <div class="env-tile">
-            <div class="eh">三 · 红布照相角</div>
-            <p>1.5×2m 大红丝绒布墙 + 迷你灯笼串，配墨镜、财神帽、折扇、暴富牌。</p>
+          <div class="env-cell">
+            <div class="ec-num">ZONE 03</div>
+            <div class="ec-title">红布照相角</div>
+            <p>1.5×2m 丝绒红布墙、灯笼串，备复古墨镜、折扇与手举牌。</p>
           </div>
-          <div class="env-tile">
-            <div class="eh">四 · 微醺调酒吧台</div>
-            <p>边柜摆基酒、果汁气泡水、冰桶、迷迭香橙片与零食，随手调出微醺感。</p>
+          <div class="env-cell">
+            <div class="ec-num">ZONE 04</div>
+            <div class="ec-title">微醺调酒吧台</div>
+            <p>边柜陈列基酒、气泡果汁、冰桶、迷迭香橙片与年味零食。</p>
           </div>
         </div>
 
-        <div class="lacquer-card reveal d4" style="padding:11px 13px;margin-bottom:0;">
-          <div class="lacquer-text" style="font-size:12.2px;">
-            <strong style="color:var(--gold-bright);">五感秘诀：</strong>
-            ① 只开 2700K 暖黄落地灯 + 串灯 + 电子蜡烛；② 柑橘/木质香薰配调酒柑橘清香；③ 开手机闪光灯拍红布大片，复古港风直接拉满！
-          </div>
-        </div>
+        <p class="item-body rv d4" style="font-size:12px;border-top:1px solid var(--gold-line);padding-top:10px;">
+          <strong>氛围法则：</strong>仅开 2700K 暖黄落地灯 + 串灯 + 电子蜡烛；辅以柑橘木质香薰；开启手机闪光灯在红绒布前留影，复古胶片感浑然天成。
+        </p>
 
-        <button class="swipe-hint" onclick="goSlide(8)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑进入压轴兑奖</span>
+        <button class="swipe-cue" onclick="goSlide(8)">
+          <span class="swipe-line"></span>
+          <span>第五幕 · 压轴兑奖</span>
         </button>
       </section>
 
-      <!-- SLIDE 9: Finale - Blind Box -->
+      <!-- 09 · ACT V: FINALE & BLIND BOX -->
       <section class="slide" data-label="压轴盲盒">
-        <div class="palace-frame"></div>
-        <div class="watermark">喜</div>
-        <div class="chapter-tag reveal">第五幕 · 21:30 - 22:30 · 压轴高潮</div>
-        <h2 class="title reveal d2">揭晓暗线 &<br/><span class="gold">福币多者先挑盲盒</span></h2>
-        <p class="lead reveal d2">简单直接、仪式感拉满，让每个人都带着惊喜回家！</p>
+        <div class="frame"></div>
+        <div class="bg-glyph">伍</div>
+        <div class="eyebrow rv">Act V · 21:30 — 22:30</div>
+        <h2 class="h-title rv d2">暗线揭晓与<em>盲盒先领</em></h2>
+        <p class="h-desc rv d2">不设繁复流程，以福气币定序，让每位老友皆携惊喜满载而归。</p>
 
-        <div class="step-list reveal d3">
-          <div class="step-row">
-            <span class="step-num">1</span>
-            <span><strong>揭晓秘密任务：</strong>6 人依次公开憋了一整天的隐藏任务，完成者暴击 <strong>+6 🪙</strong>，现场复盘绝对笑翻！</span>
+        <div class="rv d3">
+          <div class="item-block">
+            <div class="item-head"><span class="item-num">01</span><span class="item-title">揭晓全场隐藏任务</span></div>
+            <p class="item-body">六人依次亮出潜伏整场的秘密任务，成功达成者压轴追加 <strong>6 枚福币</strong>，现场复盘笑声不断。</p>
           </div>
-          <div class="step-row">
-            <span class="step-num">2</span>
-            <span><strong>按福气币依次挑选：</strong>数清手里福气币，<strong>第 1 名先看悬念标签并挑走心仪盲盒</strong>，随后第 2 名、第 3 名……依次领取！</span>
+          <div class="item-block">
+            <div class="item-head"><span class="item-num">02</span><span class="item-title">福气币多者优先挑选</span></div>
+            <p class="item-body">结算最终福气币榜，<strong>榜首优先细读盲盒悬念签并挑走心仪礼盒</strong>，随后依序领取、逐一拆封分享。</p>
           </div>
-          <div class="step-row">
-            <span class="step-num">3</span>
-            <span><strong>现场拆箱 + 全家福：</strong>逐一拆盒分享惊喜，最后在红布照相馆拍一张 6 人 2027 新年大合照！</span>
+          <div class="item-block">
+            <div class="item-head"><span class="item-num">03</span><span class="item-title">红布照相馆 · 岁末全家福</span></div>
+            <p class="item-body">于红绒布前定格 2027 六人新年合影，相约来年再聚。</p>
           </div>
         </div>
 
-        <button class="swipe-hint" onclick="goSlide(9)">
-          <span class="swipe-arrow">⌃</span>
-          <span>上滑查看筹备清单</span>
+        <button class="swipe-cue" onclick="goSlide(9)">
+          <span class="swipe-line"></span>
+          <span>筹备清单</span>
         </button>
       </section>
 
-      <!-- SLIDE 10: Checklist -->
+      <!-- 10 · CHECKLIST & RSVP -->
       <section class="slide" data-label="筹备清单">
-        <div class="palace-frame"></div>
-        <div class="watermark">备</div>
-        <div class="chapter-tag reveal">✦ 物资清单 · 点击可勾选保存</div>
-        <h2 class="title reveal d2" style="font-size:25px;">聚会筹备清单</h2>
-        <p class="lead reveal d2" style="margin-bottom:10px;font-size:12.8px;">勾选状态自动保存在本机，方便群里分工采购。</p>
+        <div class="frame"></div>
+        <div class="bg-glyph">备</div>
+        <div class="eyebrow rv">Checklist · Preparation</div>
+        <h2 class="h-title rv d2" style="font-size:24px;">雅集筹备清单</h2>
+        <p class="h-desc rv d2" style="margin-bottom:10px;font-size:12.5px;">轻触条目即可勾选并本地保存，便于群内分工采购。</p>
 
-        <div class="check-scroll reveal d3" id="checklist"></div>
+        <div class="check-scroll rv d3" id="checklist"></div>
 
-        <div class="reveal d4" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button class="gold-btn" onclick="goSlide(0)">回到请柬封面</button>
-          <button class="outline-btn" id="btn-copy-link">复制预告链接</button>
+        <div class="rv d4" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-gold-line" onclick="goSlide(0)">重阅请柬</button>
+          <button class="btn-subtle" id="btn-copy-link">复制请柬链接</button>
         </div>
       </section>
 
@@ -1000,12 +976,11 @@
   </div>
 
   <script>
-    // ===================== 1. Gold Dust Particles =====================
+    // ===================== 1. Delicate Gold Dust =====================
     (() => {
-      const canvas = document.getElementById('sparkle-canvas');
+      const canvas = document.getElementById('dust-canvas');
       const ctx = canvas.getContext('2d');
-      let w, h, particles = [];
-
+      let w, h, pts = [];
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
@@ -1013,163 +988,93 @@
       window.addEventListener('resize', resize);
       resize();
 
-      for (let i = 0; i < 32; i++) {
-        particles.push({
+      for (let i = 0; i < 24; i++) {
+        pts.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 2 + 0.7,
-          vy: Math.random() * 0.4 + 0.14,
-          vx: (Math.random() - 0.5) * 0.22,
-          alpha: Math.random() * 0.5 + 0.18
+          r: Math.random() * 1.4 + 0.5,
+          vy: Math.random() * 0.25 + 0.08,
+          vx: (Math.random() - 0.5) * 0.14,
+          a: Math.random() * 0.35 + 0.1
         });
       }
-
-      function draw() {
+      function loop() {
         ctx.clearRect(0, 0, w, h);
-        particles.forEach(p => {
+        pts.forEach(p => {
           p.y += p.vy;
           p.x += p.vx;
-          if (p.y > h + 6) { p.y = -6; p.x = Math.random() * w; }
-          if (p.x < -6) p.x = w + 6;
-          if (p.x > w + 6) p.x = -6;
+          if (p.y > h + 4) { p.y = -4; p.x = Math.random() * w; }
+          if (p.x < -4) p.x = w + 4;
+          if (p.x > w + 4) p.x = -4;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 232, 168, ${p.alpha})`;
+          ctx.fillStyle = `rgba(235, 210, 162, ${p.a})`;
           ctx.fill();
         });
-        requestAnimationFrame(draw);
+        requestAnimationFrame(loop);
       }
-      draw();
+      loop();
     })();
 
-    // ===================== 2. Web Audio 《新年好》 (Happy New Year) BGM =====================
+    // ===================== 2. 《新年好》 (Happy New Year) Web Audio BGM =====================
     const BGM = (() => {
-      let ctx = null;
-      let timer = null;
-      let playing = false;
-      let stepIdx = 0;
-
-      // Notes in C Major (Hz)
+      let ctx = null, timer = null, playing = false, idx = 0;
       const N = {
         G3: 196.00, B3: 246.94,
-        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, C6: 1046.50,
-        R: 0
+        C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, R: 0
       };
-
-      // 《新年好》精确简谱（3/4拍，每拍2个八分音符，每小节6步，共8小节=48步）
-      // 1 1 1 5, | 3 3 3 1 | 1 3 5 5 | 4 3 2 - |
-      // 2 3 4 4  | 3 2 3 1 | 1 3 2 5,| 7,2 1 - |
       const song = [
-        // Bar 1: 新 年 好 呀 (1 1 1 5,)
-        { m: N.C5, d: 1, b: N.C4 }, { m: N.C5, d: 1 },
-        { m: N.C5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        { m: N.G4, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        // Bar 2: 新 年 好 呀 (3 3 3 1)
-        { m: N.E5, d: 1, b: N.C4 }, { m: N.E5, d: 1 },
-        { m: N.E5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        { m: N.C5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        // Bar 3: 祝 福 大 家 (1 3 5 5)
-        { m: N.C5, d: 1, b: N.C4 }, { m: N.E5, d: 1 },
-        { m: N.G5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        { m: N.G5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        // Bar 4: 新 年 好 — (4 3 2 -)
-        { m: N.F5, d: 1, b: N.G3 }, { m: N.E5, d: 1 },
-        { m: N.D5, d: 4, ch: [N.B3, N.D4] }, { m: N.R },
-        { m: N.R, ch: [N.B3, N.D4] }, { m: N.R },
-        // Bar 5: 我 们 唱 歌 (2 3 4 4)
-        { m: N.D5, d: 1, b: N.G3 }, { m: N.E5, d: 1 },
-        { m: N.F5, d: 2, ch: [N.B3, N.D4] }, { m: N.R },
-        { m: N.F5, d: 2, ch: [N.B3, N.D4] }, { m: N.R },
-        // Bar 6: 我 们 跳 舞 (3 2 3 1)
-        { m: N.E5, d: 1, b: N.C4 }, { m: N.D5, d: 1 },
-        { m: N.E5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        { m: N.C5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
-        // Bar 7: 祝 福 大 家 (1 3 2 5,)
-        { m: N.C5, d: 1, b: N.C4 }, { m: N.E5, d: 1 },
-        { m: N.D5, d: 2, ch: [N.B3, N.D4] }, { m: N.R },
-        { m: N.G4, d: 2, ch: [N.B3, N.D4] }, { m: N.R },
-        // Bar 8: 新 年 好 — (7, 2 1 -)
-        { m: N.B4, d: 1, b: N.G3 }, { m: N.D5, d: 1 },
-        { m: N.C5, d: 4, ch: [N.E4, N.G4] }, { m: N.R },
-        { m: N.R, ch: [N.E4, N.G4] }, { m: N.R }
+        { m: N.C5, d: 1, b: N.C4 }, { m: N.C5, d: 1 }, { m: N.C5, d: 2, ch: [N.E4, N.G4] }, { m: N.R }, { m: N.G4, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
+        { m: N.E5, d: 1, b: N.C4 }, { m: N.E5, d: 1 }, { m: N.E5, d: 2, ch: [N.E4, N.G4] }, { m: N.R }, { m: N.C5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
+        { m: N.C5, d: 1, b: N.C4 }, { m: N.E5, d: 1 }, { m: N.G5, d: 2, ch: [N.E4, N.G4] }, { m: N.R }, { m: N.G5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
+        { m: N.F5, d: 1, b: N.G3 }, { m: N.E5, d: 1 }, { m: N.D5, d: 4, ch: [N.B3, N.D4] }, { m: N.R }, { m: N.R, ch: [N.B3, N.D4] }, { m: N.R },
+        { m: N.D5, d: 1, b: N.G3 }, { m: N.E5, d: 1 }, { m: N.F5, d: 2, ch: [N.B3, N.D4] }, { m: N.R }, { m: N.F5, d: 2, ch: [N.B3, N.D4] }, { m: N.R },
+        { m: N.E5, d: 1, b: N.C4 }, { m: N.D5, d: 1 }, { m: N.E5, d: 2, ch: [N.E4, N.G4] }, { m: N.R }, { m: N.C5, d: 2, ch: [N.E4, N.G4] }, { m: N.R },
+        { m: N.C5, d: 1, b: N.C4 }, { m: N.E5, d: 1 }, { m: N.D5, d: 2, ch: [N.B3, N.D4] }, { m: N.R }, { m: N.G4, d: 2, ch: [N.B3, N.D4] }, { m: N.R },
+        { m: N.B4, d: 1, b: N.G3 }, { m: N.D5, d: 1 }, { m: N.C5, d: 4, ch: [N.E4, N.G4] }, { m: N.R }, { m: N.R, ch: [N.E4, N.G4] }, { m: N.R }
       ];
-
-      const STEP_MS = 220; // Cheerful 3/4 waltz (~136 BPM)
+      const STEP_MS = 225;
 
       function ensureCtx() {
-        if (!ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          ctx = new AC();
-        }
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === 'suspended') ctx.resume();
       }
 
-      // Warm music-box / celesta chime lead
       function playLead(freq, beats) {
         if (!freq || !ctx) return;
-        const now = ctx.currentTime;
-        const dur = (beats * STEP_MS) / 1000 + 0.25;
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const g2 = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-
-        osc1.type = 'triangle';
-        osc1.frequency.setValueAtTime(freq, now);
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(freq * 2, now);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(3200, now);
-        filter.frequency.exponentialRampToValueAtTime(900, now + dur);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        g2.gain.setValueAtTime(0.18, now);
-
-        osc1.connect(filter);
-        osc2.connect(g2);
-        g2.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + dur + 0.03);
-        osc2.stop(now + dur + 0.03);
+        const now = ctx.currentTime, dur = (beats * STEP_MS) / 1000 + 0.28;
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+        const g = ctx.createGain(), g2 = ctx.createGain(), f = ctx.createBiquadFilter();
+        o1.type = 'triangle'; o1.frequency.setValueAtTime(freq, now);
+        o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2, now);
+        f.type = 'lowpass'; f.frequency.setValueAtTime(2800, now); f.frequency.exponentialRampToValueAtTime(800, now + dur);
+        g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.095, now + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        g2.gain.setValueAtTime(0.16, now);
+        o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(ctx.destination);
+        o1.start(now); o2.start(now); o1.stop(now + dur + 0.03); o2.stop(now + dur + 0.03);
       }
 
-      // Soft warm waltz accompaniment
       function playSoft(freq, durSec, vol) {
         if (!freq || !ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + durSec + 0.03);
+        const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(vol, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + durSec + 0.03);
       }
 
       function tick() {
-        const s = song[stepIdx % song.length];
+        const s = song[idx % song.length];
         if (s.m) playLead(s.m, s.d || 1);
-        if (s.b) playSoft(s.b, 0.55, 0.055);
-        if (s.ch) s.ch.forEach(f => playSoft(f, 0.36, 0.028));
-        stepIdx++;
+        if (s.b) playSoft(s.b, 0.56, 0.048);
+        if (s.ch) s.ch.forEach(f => playSoft(f, 0.36, 0.024));
+        idx++;
       }
 
       function updateUI() {
-        document.getElementById('vinyl').classList.toggle('spin', playing);
-        document.getElementById('bgm-text').textContent = playing ? '新年好 ♪' : '开启音乐';
+        document.getElementById('eq').classList.toggle('playing', playing);
+        document.getElementById('bgm-label').textContent = playing ? '新年好' : '静音';
       }
 
       return {
@@ -1182,39 +1087,32 @@
           updateUI();
         },
         toggle() {
-          if (playing) {
-            playing = false;
-            clearInterval(timer);
-            timer = null;
-            updateUI();
-          } else {
-            this.start();
-          }
+          if (playing) { playing = false; clearInterval(timer); timer = null; updateUI(); }
+          else this.start();
         }
       };
     })();
 
     document.getElementById('btn-bgm').addEventListener('click', () => BGM.toggle());
 
-    // ===================== 3. Slide Navigation & Progress =====================
+    // ===================== 3. Slide Navigation =====================
     const deck = document.getElementById('deck');
     const slides = Array.from(document.querySelectorAll('.slide'));
-    const dotsWrap = document.getElementById('progress-dots');
-    const topFill = document.getElementById('top-progress-fill');
+    const dotsWrap = document.getElementById('nav-dots');
+    const progressFill = document.getElementById('progress-fill');
 
-    slides.forEach((s, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'dot-btn' + (idx === 0 ? ' active' : '');
-      btn.title = s.dataset.label || `第 ${idx + 1} 屏`;
-      btn.addEventListener('click', () => goSlide(idx));
-      dotsWrap.appendChild(btn);
+    slides.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'nav-dot' + (i === 0 ? ' active' : '');
+      b.title = s.dataset.label || '';
+      b.addEventListener('click', () => goSlide(i));
+      dotsWrap.appendChild(b);
     });
+    const dotBtns = Array.from(dotsWrap.querySelectorAll('.nav-dot'));
 
-    const dotBtns = Array.from(dotsWrap.querySelectorAll('.dot-btn'));
-
-    function goSlide(idx) {
-      if (idx < 0 || idx >= slides.length) return;
-      slides[idx].scrollIntoView({ behavior: 'smooth' });
+    function goSlide(i) {
+      if (i < 0 || i >= slides.length) return;
+      slides[i].scrollIntoView({ behavior: 'smooth' });
     }
 
     document.getElementById('btn-enter').addEventListener('click', () => {
@@ -1222,29 +1120,27 @@
       goSlide(1);
     });
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const idx = slides.indexOf(entry.target);
-          entry.target.classList.add('in-view');
-          dotBtns.forEach((d, i) => d.classList.toggle('active', i === idx));
-          topFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const i = slides.indexOf(e.target);
+          e.target.classList.add('in-view');
+          dotBtns.forEach((d, k) => d.classList.toggle('active', k === i));
+          progressFill.style.width = `${((i + 1) / slides.length) * 100}%`;
         }
       });
     }, { root: deck, threshold: 0.55 });
+    slides.forEach(s => obs.observe(s));
 
-    slides.forEach(s => observer.observe(s));
-
-    // ===================== 4. Fortune Draw =====================
+    // ===================== 4. Fortune & Action Preview =====================
     const FORTUNES = [
-      { level: '🌟 上上签 · 财神偏爱', title: '【偏财暴击 · 躺赢之年】', desc: '2027 直觉准到离谱！聚会当天刮刮乐和挑盲盒手气极旺！' },
-      { level: '🔥 上上签 · 贵人相助', title: '【万事顺遂 · 逢考必过】', desc: '新的一年想做的事都会有人推你一把，Yes or No 动作挑战一把过！' },
-      { level: '✨ 上吉签 · 魅力值满格', title: '【人见人爱 · 氛围担当】', desc: '今年社交能量拉满，红布照相馆拍大片你最上镜，记得抢 C 位！' },
-      { level: '💰 上吉签 · 升职加薪', title: '【钱包鼓鼓 · 准点下班】', desc: '工作顺心、远离内耗，钱多事少离家近，福气币稳稳拿第一！' },
-      { level: '🍊 中吉签 · 松弛满分', title: '【吃好睡好 · 快乐无边】', desc: '焦虑退散！今年主打身体倍棒、心情超爽，热红酒先干为敬！' },
-      { level: '💎 上上签 · 心想事成', title: '【Flag 全中 · 好运翻倍】', desc: '去年没实现的愿望今年翻倍补给你，隐藏任务神不知鬼不觉拿下！' }
+      { level: '上上签 · 财神偏爱', title: '偏财暴击 · 躺赢之年', desc: '2027 直觉精准，今夜刮刮乐与挑选盲盒手气皆旺。' },
+      { level: '上上签 · 贵人相助', title: '万事顺遂 · 逢考必过', desc: '新岁所愿皆有助力，Yes or No 动作挑战一举通关。' },
+      { level: '上吉签 · 风华正茂', title: '光彩照人 · 氛围担当', desc: '红布照相馆最上镜之席非你莫属，尽情定格高光时刻。' },
+      { level: '上吉签 · 步步高升', title: '钱包鼓鼓 · 准点归家', desc: '远离内耗、岁岁安稳，今夜福气币榜首有力竞争者。' },
+      { level: '中吉签 · 松弛有度', title: '顺心顺意 · 微醺自在', desc: '今夜自调特调必成全场黑马，新岁健康舒展、常乐常安。' },
+      { level: '上上签 · 心想事成', title: '所念皆如愿 · 好运翻倍', desc: '去年未竟之愿今年加倍兑现，暗线任务亦能从容拿下。' }
     ];
-
     document.getElementById('btn-fortune').addEventListener('click', () => {
       BGM.start();
       const f = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
@@ -1253,33 +1149,32 @@
       document.getElementById('fortune-desc').textContent = f.desc;
     });
 
-    // ===================== 5. Yes or No Action Samples =====================
-    const ACTION_SAMPLES = [
-      '「把桌上的橘子顶在头顶转一圈，再向左边的人抱拳说新年发财」',
-      '「单脚金鸡独立 3 秒，同时双手比心对着门外大喊一声‘恭喜发财’」',
-      '「戴上墨镜走到红布前摆一个最浮夸的财神拜年 Pose」',
-      '「给坐在对面的朋友倒一杯水，并用双手毕恭毕敬递给他」',
-      '「用脚尖轻轻碰一下沙发，再双手合十闭眼许愿 3 秒」',
-      '「拿起一张红包或纸巾当扇子给自己扇风，同时深情看右边的人 2 秒」'
+    const ACTIONS = [
+      '「将桌上橘子顶于头顶旋转一圈，再向左侧友人抱拳道声新年发财」',
+      '「单脚金鸡独立 3 秒，同时双手比心望向门外轻喊一声恭喜发财」',
+      '「戴上复古墨镜步至红布前，定格一个最具气场的拜年 Pose」',
+      '「为对面友人斟满一杯饮品，并双手奉上致以新年祝词」',
+      '「足尖轻点沙发边缘，随后双手合十闭目许愿 3 秒」',
+      '「手执折扇或红包轻摇两下，同时深情注视右侧友人 2 秒」'
     ];
-    let actionIdx = 0;
+    let actIdx = 0;
     document.getElementById('btn-action-next').addEventListener('click', () => {
-      actionIdx = (actionIdx + 1) % ACTION_SAMPLES.length;
-      document.getElementById('action-sample').textContent = ACTION_SAMPLES[actionIdx];
+      actIdx = (actIdx + 1) % ACTIONS.length;
+      document.getElementById('action-sample').textContent = ACTIONS[actIdx];
     });
 
-    // ===================== 6. Checklist =====================
-    const CHECK_KEY = 'cny_2027_h5_check_v3';
+    // ===================== 5. Checklist =====================
+    const CHECK_KEY = 'cny_2027_luxury_check_v1';
     const ITEMS = [
-      { id: 'c1', text: '每人 1 份 30-50元神秘盲盒（包好不署名、贴悬念标签）' },
-      { id: 'c2', text: '每人自带 2 个火锅菜（提前群里接龙防撞菜）' },
-      { id: 'c3', text: '全员穿搭约定：每人身上带一点红 / 金元素' },
-      { id: 'c4', text: '鸳鸯火锅底料 + 蘸料 + 沙糖橘/车厘子/坚果零食' },
-      { id: 'c5', text: '调酒角：基酒（金酒/伏特加/青梅酒）+ 果汁气泡水 + 冰块/迷迭香/橙片' },
-      { id: 'c6', text: '大红丝绒布 + 无痕胶 + 迷你灯笼 + 墨镜/财神帽/折扇' },
-      { id: 'c7', text: '酒红桌旗 + 冬青红果/银柳 + 暖黄铜线串灯 + 电子蜡烛' },
-      { id: 'c8', text: '6-10 张实体新春刮刮乐 + 巧克力金币（夹元宝）+ 骰盅/福币筹码' },
-      { id: 'c9', text: '手机三脚架（带蓝牙遥控）+ 一次性桌布纸杯 + 排插' }
+      { id: 'c1', text: '每人 1 份 30—50 元神秘盲盒（包装不署名，附悬念签语）' },
+      { id: 'c2', text: '每人自带 2 道火锅涮菜（提前在群内接龙避免撞菜）' },
+      { id: 'c3', text: '全员红 / 金元素穿搭约定' },
+      { id: 'c4', text: '鸳鸯火锅底料、秘制蘸料与沙糖橘 / 车厘子 / 坚果' },
+      { id: 'c5', text: '调酒吧台：金酒 / 伏特加 / 青梅酒、果汁气泡水、冰球、迷迭香与橙片' },
+      { id: 'c6', text: '1.5×2m 大红丝绒布、无痕胶、灯笼串与墨镜 / 折扇拍照道具' },
+      { id: 'c7', text: '酒红桌旗、冬青红果花束、2700K 暖黄铜线串灯与电子蜡烛' },
+      { id: 'c8', text: '6—10 张 10 元实体刮刮乐、巧克力金币（夹元宝）与骰盅 / 福币筹码' },
+      { id: 'c9', text: '手机三脚架（带蓝牙遥控）、一次性桌布纸杯与多口排插' }
     ];
 
     let doneMap = {};
@@ -1291,7 +1186,7 @@
       ITEMS.forEach(item => {
         const checked = !!doneMap[item.id];
         const label = document.createElement('label');
-        label.className = 'check-item' + (checked ? ' done' : '');
+        label.className = 'check-row' + (checked ? ' done' : '');
         label.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} /><span>${item.text}</span>`;
         label.querySelector('input').addEventListener('change', e => {
           doneMap[item.id] = e.target.checked;
@@ -1307,11 +1202,11 @@
       const btn = document.getElementById('btn-copy-link');
       try {
         await navigator.clipboard.writeText(window.location.href);
-        btn.textContent = '已复制链接，快发群里！';
+        btn.textContent = '已复制请柬链接';
       } catch (e) {
         btn.textContent = '长按地址栏复制即可';
       }
-      setTimeout(() => { btn.textContent = '复制预告链接'; }, 2400);
+      setTimeout(() => { btn.textContent = '复制请柬链接'; }, 2400);
     });
   </script>
 </body>
