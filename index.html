@@ -776,6 +776,77 @@
       cursor: pointer;
     }
 
+    /* ================= Role & Game Assignment Grid ================= */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .role-tile {
+      background: #fffdf9;
+      border: 1px solid rgba(196, 154, 85, 0.45);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+    .role-name {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--red-ink);
+    }
+    .role-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      background: rgba(196, 154, 85, 0.14);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .role-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .assign-box {
+      background: #fffdf9;
+      border: 1px solid rgba(153, 28, 24, 0.28);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .assign-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(196, 154, 85, 0.35);
+      font-size: 12px;
+    }
+    .assign-row:last-child { border-bottom: none; }
+    .assign-game { color: var(--ink); font-weight: 500; }
+    .assign-host {
+      font-family: var(--serif);
+      font-weight: 700;
+      color: var(--red-ink);
+    }
+    .order-strip {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(153, 28, 24, 0.15);
+      font-size: 11.4px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .order-strip strong { color: var(--red-ink); }
+
     /* ================= Checklist ================= */
     .check-scroll {
       max-height: 46dvh;
@@ -1169,12 +1240,61 @@
 
         <button class="swipe-cue" onclick="goSlide(10)">
           <span class="swipe-line"></span>
+          <span>人员与游戏分配</span>
+        </button>
+      </section>
+
+      <!-- 11 · ROLES & WEB GAME ASSIGNMENT (Warm Ivory Silk) -->
+      <section class="slide theme-ivory" data-label="分工分配">
+        <div class="frame"></div>
+        <div class="eyebrow rv">Crew &amp; Game Assignment</div>
+        <h2 class="h-title rv d2" style="font-size:23px;margin-bottom:6px;">六人主理分工 &amp; <em>游戏分配</em></h2>
+
+        <div class="role-grid rv d2">
+          <div class="role-tile">
+            <div class="role-head"><span class="role-name">伦伦</span><span class="role-badge">调酒主理</span></div>
+            <div class="role-desc">基酒、软饮、冰球、橙片迷迭香与调酒角</div>
+          </div>
+          <div class="role-tile">
+            <div class="role-head"><span class="role-name">婉婉</span><span class="role-badge">火锅主理</span></div>
+            <div class="role-desc">鸳鸯锅底、蘸料、接龙统筹每人 2 道菜</div>
+          </div>
+          <div class="role-tile">
+            <div class="role-head"><span class="role-name">茜茜</span><span class="role-badge">拍照主理</span></div>
+            <div class="role-desc">红绒布、灯笼串、墨镜折扇与三脚架掌镜</div>
+          </div>
+          <div class="role-tile">
+            <div class="role-head"><span class="role-name">琳琳</span><span class="role-badge">氛围零食</span></div>
+            <div class="role-desc">暖黄串灯、冬青桌旗、春联福字与水果零食</div>
+          </div>
+          <div class="role-tile">
+            <div class="role-head"><span class="role-name">林林</span><span class="role-badge">财神财务</span></div>
+            <div class="role-desc">10元刮刮乐、福币筹码、盲盒编号与 AA 记账</div>
+          </div>
+          <div class="role-tile">
+            <div class="role-head"><span class="role-name">聪聪</span><span class="role-badge">音响 DJ</span></div>
+            <div class="role-desc">音响话筒调试、全天 BGM 与前奏抢答切歌</div>
+          </div>
+        </div>
+
+        <div class="assign-box rv d3">
+          <div id="game-assign-list"></div>
+          <div class="order-strip" id="yesno-order"></div>
+        </div>
+
+        <div class="rv d4" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-crimson" id="btn-shuffle-games" style="padding:8px 16px;font-size:12px;">重新随机分配游戏</button>
+          <button class="btn-ivory-outline" id="btn-copy-assign" style="padding:8px 14px;font-size:12px;">复制分工发群</button>
+        </div>
+
+        <button class="swipe-cue" onclick="goSlide(11)">
+          <span class="swipe-line"></span>
           <span>筹备清单</span>
         </button>
       </section>
 
-      <!-- 11 · CHECKLIST (Warm Ivory Silk) -->
-      <section class="slide theme-ivory" data-label="筹备清单">
+      <!-- 12 · CHECKLIST (Crimson Lacquer) -->
+      <section class="slide theme-red" data-label="筹备清单">
         <div class="frame"></div>
         <div class="eyebrow rv">Preparation Checklist</div>
         <h2 class="h-title rv d2" style="font-size:24px;">雅集筹备清单</h2>
@@ -1183,8 +1303,8 @@
         <div class="check-scroll rv d3" id="checklist"></div>
 
         <div class="rv d4" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn-crimson" onclick="goSlide(0)">回到封面</button>
-          <button class="btn-ivory-outline" id="btn-copy-link">复制请柬链接</button>
+          <button class="btn-gold-outline" onclick="goSlide(0)">回到封面</button>
+          <button class="btn-gold-outline" id="btn-copy-link">复制请柬链接</button>
         </div>
       </section>
 
@@ -1353,7 +1473,81 @@
       document.getElementById('action-sample').textContent = ACTIONS[actIdx];
     });
 
-    // ===================== 5. Checklist =====================
+    // ===================== 5. Web Game Assignment (Persisted) =====================
+    const MEMBERS = ['茜茜', '琳琳', '林林', '伦伦', '聪聪', '婉婉'];
+    const GAME_SLOTS = [
+      '第一幕 · 摇签与暗线发牌',
+      '第二幕 · Yes or No 计时裁判',
+      '中场 · 财神刮刮乐派发',
+      '第四幕 · 流行金曲抢答 DJ',
+      '第五幕 · 年味谁是卧底发牌官',
+      '第六幕 · 暗线揭晓与盲盒兑奖'
+    ];
+    const ASSIGN_KEY = 'cny_2027_game_assign_v1';
+
+    let assignState = null;
+    try { assignState = JSON.parse(localStorage.getItem(ASSIGN_KEY) || 'null'); } catch (e) {}
+    if (!assignState || !Array.isArray(assignState.hosts) || !Array.isArray(assignState.order)) {
+      // Balanced default: each of the 6 friends hosts 1 game act
+      assignState = {
+        hosts: ['琳琳', '茜茜', '林林', '聪聪', '婉婉', '伦伦'],
+        order: ['聪聪', '婉婉', '茜茜', '伦伦', '林林', '琳琳']
+      };
+    }
+
+    function renderGameAssign() {
+      const list = document.getElementById('game-assign-list');
+      list.innerHTML = GAME_SLOTS.map((g, i) => `
+        <div class="assign-row">
+          <span class="assign-game">${g}</span>
+          <span class="assign-host">${assignState.hosts[i]}</span>
+        </div>
+      `).join('');
+      document.getElementById('yesno-order').innerHTML =
+        `<strong>Yes or No 轮流顺序：</strong>${assignState.order.join(' → ')}`;
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    document.getElementById('btn-shuffle-games').addEventListener('click', () => {
+      assignState = {
+        hosts: shuffleArr(MEMBERS),
+        order: shuffleArr(MEMBERS)
+      };
+      try { localStorage.setItem(ASSIGN_KEY, JSON.stringify(assignState)); } catch (e) {}
+      renderGameAssign();
+    });
+
+    document.getElementById('btn-copy-assign').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-copy-assign');
+      const text = [
+        '🧧 2027 新春六人局 · 人员与游戏分工',
+        '【筹备主理】',
+        '• 调酒：伦伦｜火锅：婉婉｜拍照：茜茜',
+        '• 氛围零食：琳琳｜财神财务：林林｜音响DJ：聪聪',
+        '【游戏环节主持】',
+        ...GAME_SLOTS.map((g, i) => `• ${g}：${assignState.hosts[i]}`),
+        `【Yes or No 出场顺序】${assignState.order.join(' → ')}`
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '已复制分工，快发群里！';
+      } catch (e) {
+        btn.textContent = '请截屏发群即可';
+      }
+      setTimeout(() => { btn.textContent = '复制分工发群'; }, 2400);
+    });
+
+    renderGameAssign();
+
+    // ===================== 6. Checklist =====================
     const CHECK_KEY = 'cny_2027_ivory_check_v1';
     const ITEMS = [
       { id: 'c1', text: '每人 1 份 30—50 元神秘盲盒（包装不署名，附悬念标签）' },
