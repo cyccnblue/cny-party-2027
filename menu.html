@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 新春特调酒单 · 伦伦微醺吧台</title>
+  <meta name="description" content="2027 丁未新春六人雅集特调酒单：微醺有酒精 + 0酒精无醇特调 + 完整配方与采购清单" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-1: #8d1511;
+      --red-2: #620b08;
+      --red-3: #3e0504;
+      --gold-1: #fae4b2;
+      --gold-2: #d8ae61;
+      --gold-dim: rgba(232, 202, 140, 0.35);
+      --ivory: #fff8ec;
+      --ivory-soft: rgba(255, 245, 228, 0.8);
+      --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      background: #1f0303;
+      color: var(--ivory);
+      font-family: var(--sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top utility bar (hidden when printing) */
+    .util-bar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .util-btn {
+      text-decoration: none;
+      background: rgba(250, 228, 178, 0.1);
+      color: var(--gold-1);
+      border: 1px solid var(--gold-dim);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    /* Poster Canvas */
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background:
+        radial-gradient(ellipse 85% 32% at 50% 6%, rgba(196, 42, 32, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 35% at 50% 94%, rgba(138, 22, 18, 0.45) 0%, transparent 70%),
+        linear-gradient(180deg, #871410 0%, #640b08 52%, #430504 100%);
+      border-radius: 12px;
+      padding: 34px 24px 28px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    /* Subtle silk grain */
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Double-line Palace Frame */
+    .frame {
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(250, 228, 178, 0.36);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .frame::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(250, 228, 178, 0.14);
+      border-radius: 5px;
+    }
+
+    /* Auspicious Cloud Watermark */
+    .cloud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 22px;
+    }
+    .en-tag {
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold-2);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      padding-left: 4px;
+      background: linear-gradient(180deg, #fff6db 0%, #f0c975 62%, #c99235 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 3.5px;
+      color: var(--ivory-soft);
+    }
+
+    /* Section Divider */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .sec-head::before, .sec-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(250, 228, 178, 0.48), transparent);
+    }
+    .sec-head span {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gold-1);
+      white-space: nowrap;
+    }
+
+    /* Drink Rows */
+    .drink-list {
+      display: grid;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .drink-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: rgba(38, 4, 3, 0.42);
+      border: 1px solid rgba(250, 228, 178, 0.24);
+      border-radius: 10px;
+      padding: 11px 13px;
+      backdrop-filter: blur(6px);
+    }
+
+    .glass-wrap {
+      width: 50px;
+      height: 62px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .drink-info { flex: 1; min-width: 0; }
+    .drink-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .drink-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold-1);
+    }
+    .drink-note {
+      font-size: 10.5px;
+      color: rgba(250, 228, 178, 0.72);
+      border: 1px solid rgba(250, 228, 178, 0.28);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .drink-recipe {
+      font-size: 12px;
+      color: var(--ivory-soft);
+      line-height: 1.55;
+    }
+
+    /* Shopping List Card */
+    .shop-box {
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(160deg, rgba(250, 228, 178, 0.12), rgba(38, 4, 3, 0.56));
+      border: 1px solid rgba(250, 228, 178, 0.45);
+      border-radius: 10px;
+      padding: 14px 15px;
+    }
+    .shop-title {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gold-1);
+      text-align: center;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed rgba(250, 228, 178, 0.3);
+    }
+    .shop-row {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.65;
+      margin-bottom: 4px;
+      color: var(--ivory-soft);
+    }
+    .shop-row:last-child { margin-bottom: 0; }
+    .shop-label {
+      color: var(--gold-1);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(250, 228, 178, 0.18);
+    }
+    .footer-names {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      letter-spacing: 2px;
+      color: rgba(250, 228, 178, 0.78);
+    }
+    .seal-fu {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--gold-1);
+      border-radius: 4px;
+      color: var(--gold-1);
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      background: rgba(141, 21, 17, 0.65);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .util-bar { display: none; }
+      .poster { box-shadow: none; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="util-bar">
+    <a class="util-btn" href="./index.html">← 返回请柬</a>
+    <a class="util-btn" href="./host.html">筹备总控台</a>
+    <button class="util-btn" onclick="window.print()">🖨️ 打印 / 存PDF</button>
+  </div>
+
+  <article class="poster">
+    <div class="frame"></div>
+    <svg class="cloud-top" viewBox="0 0 460 80" fill="none">
+      <path d="M0 0H460V42C426 62 388 60 356 40C326 66 280 68 248 44C216 68 170 66 140 42C108 62 66 62 36 42C22 52 10 54 0 50V0Z" fill="#FAE4B2"/>
+    </svg>
+
+    <header class="header">
+      <div class="en-tag">2027 Chinese New Year Bar Menu</div>
+      <h1>2027 新春特调酒单</h1>
+      <div class="subtitle">六福临门 · 伦伦微醺吧台</div>
+    </header>
+
+    <!-- Section 1: Alcoholic -->
+    <div class="sec-head"><span>微醺有酒精</span></div>
+    <section class="drink-list">
+      <!-- 1. Red Cranberry -->
+      <div class="drink-card">
+        <div class="glass-wrap">
+          <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
+            <path d="M31 6L24 22" stroke="#4D8B55" stroke-width="2" stroke-linecap="round"/>
+            <path d="M29 10L34 8M27 14L32 13M26 17L22 14" stroke="#68A86F" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M8 18H38L34.5 52C34.2 54.2 32.3 56 30 56H16C13.7 56 11.8 54.2 11.5 52L8 18Z" fill="url(#g1)" stroke="#FAE4B2" stroke-width="1.2"/>
+            <rect x="14" y="25" width="9" height="9" rx="2" transform="rotate(-12 14 25)" fill="rgba(255,255,255,0.28)"/>
+            <rect x="23" y="34" width="8" height="8" rx="2" transform="rotate(14 23 34)" fill="rgba(255,255,255,0.22)"/>
+            <circle cx="26" cy="23" r="3" fill="#B31224"/>
+            <circle cx="20" cy="21" r="2.6" fill="#D41B30"/>
+            <defs><linearGradient id="g1" x1="23" y1="18" x2="23" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#F15B6C" stop-opacity="0.72"/><stop offset="1" stop-color="#9A0B1E" stop-opacity="0.96"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="drink-info">
+          <div class="drink-top"><span class="drink-name">红火蔓越莓</span><span class="drink-note">酒红果香</span></div>
+          <div class="drink-recipe">伏特加 30ml + 蔓越莓汁 120ml + 气泡水补满 + 冰球 + 迷迭香</div>
+        </div>
+      </div>
+
+      <!-- 2. Golden Gin Tonic -->
+      <div class="drink-card">
+        <div class="glass-wrap">
+          <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
+            <circle cx="31" cy="14" r="9" fill="#E88B2B" stroke="#FFD68A" stroke-width="1.4"/>
+            <circle cx="31" cy="14" r="6" fill="#F5A63B" stroke="#FFE7B3" stroke-width="0.7" stroke-dasharray="2 2"/>
+            <path d="M11 12H35L33 52C32.8 54.2 31 56 28.8 56H17.2C15 56 13.2 54.2 13 52L11 12Z" fill="url(#g2)" stroke="#FAE4B2" stroke-width="1.2"/>
+            <rect x="16" y="22" width="9" height="9" rx="2" transform="rotate(8 16 22)" fill="rgba(255,255,255,0.34)"/>
+            <rect x="20" y="36" width="9" height="9" rx="2" transform="rotate(-10 20 36)" fill="rgba(255,255,255,0.26)"/>
+            <circle cx="17" cy="18" r="1.2" fill="#FFF7DF"/><circle cx="28" cy="29" r="1.4" fill="#FFF7DF"/>
+            <defs><linearGradient id="g2" x1="23" y1="12" x2="23" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF2C4" stop-opacity="0.58"/><stop offset="1" stop-color="#E0A53C" stop-opacity="0.88"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="drink-info">
+          <div class="drink-top"><span class="drink-name">暴富金汤力</span><span class="drink-note">清爽解腻</span></div>
+          <div class="drink-recipe">金酒 30ml + 汤力水 150ml + 半颗青柠汁 + 冻干橙片 + 冰块</div>
+        </div>
+      </div>
+
+      <!-- 3. Plum Highball -->
+      <div class="drink-card">
+        <div class="glass-wrap">
+          <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
+            <path d="M24 14C29 9 35 12 34 18L24 14Z" fill="#77B55A" stroke="#C5E8A8" stroke-width="1"/>
+            <path d="M11 12H35L33 52C32.8 54.2 31 56 28.8 56H17.2C15 56 13.2 54.2 13 52L11 12Z" fill="url(#g3)" stroke="#FAE4B2" stroke-width="1.2"/>
+            <rect x="16" y="25" width="8" height="8" rx="2" transform="rotate(-8 16 25)" fill="rgba(255,255,255,0.28)"/>
+            <rect x="21" y="38" width="8" height="8" rx="2" transform="rotate(11 21 38)" fill="rgba(255,255,255,0.22)"/>
+            <circle cx="20" cy="19" r="1.2" fill="#FFF7DF"/><circle cx="26" cy="31" r="1.3" fill="#FFF7DF"/>
+            <defs><linearGradient id="g3" x1="23" y1="12" x2="23" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#F6DF9C" stop-opacity="0.62"/><stop offset="1" stop-color="#B97B27" stop-opacity="0.92"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="drink-info">
+          <div class="drink-top"><span class="drink-name">好运青梅气泡</span><span class="drink-note">低度甘甜</span></div>
+          <div class="drink-recipe">青梅酒 45ml + 气泡水 120ml + 冰块 + 青柠片</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Non-Alcoholic Mocktails -->
+    <div class="sec-head"><span>0 酒精无醇特调</span></div>
+    <section class="drink-list">
+      <!-- 4. Layered Sunrise -->
+      <div class="drink-card">
+        <div class="glass-wrap">
+          <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
+            <path d="M11 12H35L33 52C32.8 54.2 31 56 28.8 56H17.2C15 56 13.2 54.2 13 52L11 12Z" fill="url(#g4)" stroke="#FAE4B2" stroke-width="1.2"/>
+            <rect x="16" y="21" width="9" height="9" rx="2" transform="rotate(10 16 21)" fill="rgba(255,255,255,0.3)"/>
+            <rect x="20" y="36" width="9" height="9" rx="2" transform="rotate(-12 20 36)" fill="rgba(255,255,255,0.22)"/>
+            <defs><linearGradient id="g4" x1="23" y1="12" x2="23" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC24B" stop-opacity="0.92"/><stop offset="0.52" stop-color="#F27238" stop-opacity="0.9"/><stop offset="1" stop-color="#B91326" stop-opacity="0.96"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="drink-info">
+          <div class="drink-top"><span class="drink-name">鸿运橙光气泡</span><span class="drink-note">红金分层</span></div>
+          <div class="drink-recipe">橙汁 80ml 打底 + 满杯冰 + 缓倒蔓越莓汁 60ml + 气泡水补满</div>
+        </div>
+      </div>
+
+      <!-- 5. Yakult Citrus Fizz -->
+      <div class="drink-card">
+        <div class="glass-wrap">
+          <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
+            <circle cx="32" cy="18" r="8" fill="#81BE5A" stroke="#D2F0B5" stroke-width="1.3"/>
+            <path d="M8 18H38L34.5 52C34.2 54.2 32.3 56 30 56H16C13.7 56 11.8 54.2 11.5 52L8 18Z" fill="url(#g5)" stroke="#FAE4B2" stroke-width="1.2"/>
+            <rect x="14" y="27" width="9" height="9" rx="2" transform="rotate(-9 14 27)" fill="rgba(255,255,255,0.45)"/>
+            <rect x="22" y="38" width="8" height="8" rx="2" transform="rotate(12 22 38)" fill="rgba(255,255,255,0.38)"/>
+            <defs><linearGradient id="g5" x1="23" y1="18" x2="23" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF5" stop-opacity="0.88"/><stop offset="1" stop-color="#EAD2AA" stop-opacity="0.95"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="drink-info">
+          <div class="drink-top"><span class="drink-name">大吉养乐多特饮</span><span class="drink-note">辣锅绝配</span></div>
+          <div class="drink-recipe">养乐多 1 瓶 + 气泡水/雪碧 120ml + 几滴青柠汁 + 冰块 + 迷迭香</div>
+        </div>
+      </div>
+
+      <!-- 6. Kumquat Orange Sparkler -->
+      <div class="drink-card">
+        <div class="glass-wrap">
+          <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
+            <path d="M11 12H35L33 52C32.8 54.2 31 56 28.8 56H17.2C15 56 13.2 54.2 13 52L11 12Z" fill="url(#g6)" stroke="#FAE4B2" stroke-width="1.2"/>
+            <circle cx="19" cy="44" r="4.5" fill="#F28A1A" stroke="#FFD68A" stroke-width="1"/>
+            <circle cx="27" cy="47" r="4" fill="#F28A1A" stroke="#FFD68A" stroke-width="1"/>
+            <rect x="17" y="21" width="9" height="9" rx="2" transform="rotate(-10 17 21)" fill="rgba(255,255,255,0.3)"/>
+            <circle cx="26" cy="18" r="1.4" fill="#FFF7DF"/><circle cx="22" cy="33" r="1.2" fill="#FFF7DF"/>
+            <defs><linearGradient id="g6" x1="23" y1="12" x2="23" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE082" stop-opacity="0.72"/><stop offset="1" stop-color="#E67E17" stop-opacity="0.96"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="drink-info">
+          <div class="drink-top"><span class="drink-name">金玉满堂果气泡</span><span class="drink-note">浓郁果香</span></div>
+          <div class="drink-recipe">鲜橙汁 100ml + 捣 2 颗金桔 + 汤力水/气泡水 100ml + 冰块</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Shopping List -->
+    <section class="shop-box">
+      <div class="shop-title">✦ 伦伦采购清单 ✦</div>
+      <div class="shop-row">
+        <span class="shop-label">基酒：</span>
+        <span>伏特加 · 金酒 · 青梅酒（各买 200—375ml 小瓶装即可）</span>
+      </div>
+      <div class="shop-row">
+        <span class="shop-label">软饮：</span>
+        <span>蔓越莓汁 · 鲜橙汁 · 汤力水 · 无糖气泡水（或雪碧）· 养乐多</span>
+      </div>
+      <div class="shop-row">
+        <span class="shop-label">点缀：</span>
+        <span>冰块 / 冰球（便利店冰杯最省事）· 青柠 · 鲜橙/冻干橙片 · 金桔 · 迷迭香</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-names">茜茜 · 琳琳 · 林林 · 伦伦 · 聪聪 · 婉婉 · 2027</div>
+      <div class="seal-fu">福</div>
+    </footer>
+  </article>
+</body>
+</html>
